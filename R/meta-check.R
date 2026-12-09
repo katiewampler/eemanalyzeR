@@ -12,7 +12,7 @@
 #'
 #' @examples
 #' metadata <- meta_read(system.file("extdata", package = "eemanalyzeR"))
-#' metadata <- eemanalyzeR:::meta_check(metadata)
+#' metadata <- eemanalyzeR::meta_check(metadata)
 #'
 #' @export
 #' @md
