@@ -32,102 +32,42 @@
 #' @examples
 #' eemlist <- add_metadata(metadata, example_eems)
 #' abslist <- add_metadata(metadata, example_abs)
-#' correct_eem <- ife_correct(eemlist, abslist)
+#' ife_corrected_eem <- ife_correct(eemlist, abslist)
 
 ife_correct <- function(eemlist, abslist, cuvle=1, arg_names=NULL){
   if(!any(.meta_added(eemlist), .meta_added(abslist))){
     stop("metadata must be added to eemlist and abslist to link samples. \nPlease add metadata using 'add_metadata' function")
   }
 
-  #collect arguments for readme, and to put into the following functions
-  if(is.null(arg_names)){
-    args <- list(cuvle = cuvle)
-  }else{args <- arg_names}
+  correct_eem_for_ife <- function(
+    eem,
+    abs,
+    cuvle = 1
+  ) {
 
-  #internal function from eemR, added here to maintain stability
-  is_between <- function (x, a, b) {x >= a & x <= b }
+    #internal function from eemR, added here to maintain stability
+    is_between <- function (x, a, b) {x >= a & x <= b }
 
-  abs_table <- get_sample_info(abslist,"data")
-  colnames(abs_table)[-1] <- get_sample_info(abslist, "sample_id")
-  abs_table <- as.data.frame(abs_table)
+    # Make sure we're just dealing with eems and abs not eemlist and abslist
+    stopifnot(.is_eem(eem), .is_abs(abs))
 
-  #clip eems if necessary
-    ex <- unique(as.vector(get_sample_info(eemlist, "ex")))
-    em <- unique(as.vector(get_sample_info(eemlist, "em")))
-    abs <- abs_table[["wavelength"]]
-    ex_rm <- ex[!(ex  >= min(abs) & ex <= max(abs))]
-    em_rm <- em[!(em >= min(abs) & em <= max(abs))]
+    # Check the samples match
+    stopifnot("Sample IDs do not match" = get_sample_info(eem, "sample_id") == get_sample_info(abs, "sample_id"))
+
+    # Don't ife correct if they have been dilution corrected already
+    stopifnot("Samples have already been dilution corrected, please do IFE correction first" = !attr(eem, "is_dil_corrected") & !attr(abs, "is_dil_corrected") )
+
+    
+    # Clip the eem if necessary
+    abs_wl <- abs$data[,1]
+    ex <- eem$ex
+    em <- eem$em
+    ex_rm <- ex[!(ex  >= min(abs_wl) & ex <= max(abs_wl))]
+    em_rm <- em[!(em >= min(abs_wl) & em <= max(abs_wl))]
 
     if(length(ex_rm) >0|length(em_rm) >0){
-      eemlist <- eemR::eem_cut(eemlist, ex_rm, em_rm, exact=T)
-      #warning("trimmed EEM's to match absorbance data wavelengths, see readme.txt for more info") #don't need to print every time
-      trim <- TRUE}else{trim <- FALSE}
-
-
-    #modify eemR ife function to return warning and not print otherwise, also works now with modified eem format
-    ife_eemR <- purrr::quietly(function(eem, absorbance, cuvle = 1){
-      stopifnot(.is_eem(eem), is.data.frame(absorbance),is.numeric(cuvle))
-
-      if (!any(names(absorbance) == "wavelength")) {
-        stop("'wavelength' variable was not found in the data frame.",
-             call. = FALSE)
-      }
-      wl <- absorbance[["wavelength"]]
-      if (!all(is_between(range(eem$em), min(wl), max(wl)))) {
-        stop("absorbance wavelengths are not in the range of\n         emission wavelengths",
-             call. = FALSE)
-      }
-      if (!all(is_between(range(eem$ex), min(wl), max(wl)))) {
-        stop("absorbance wavelengths are not in the range of\n         excitation wavelengths",
-             call. = FALSE)
-      }
-      index <- which(names(absorbance) == eem$sample_id)
-      if (length(index) == 0) {
-        warning("Absorbance spectrum for ", eem$sample, " was not found. Returning uncorrected EEM.",
-                call. = FALSE)
-        return(eem)
-      }
-      spectra <- absorbance[[index]]
-      if (attributes(eem)$is_ife_corrected) {
-        return(eem)
-      }
-      sf <- stats::splinefun(wl, spectra)
-      ex <- sf(eem$ex)
-      em <- sf(eem$em)
-      total_absorbance <- sapply(ex, function(x) {
-        x + em
-      })/cuvle
-      max_abs <- max(total_absorbance)
-      if (max_abs > 1.5) {
-        warning(eem$sample, ": Total absorbance is > 1.5 (Atotal = ", max_abs,
-            ")\n", "A 2-fold dilution is recommended. See eemR::eem_inner_filter_effect.\n",
-            sep = "")
-      }
-      ife_correction_factor <- 10^(0.5 * total_absorbance)
-
-      eem$x <- eem$x * ife_correction_factor
-      attr(eem, "is_ife_corrected") <- TRUE
-      return(eem)
-    })
-
-    res <- lapply(eemlist, ife_eemR, absorbance = abs_table,
-                    cuvle = cuvle)
-    res <- purrr::list_transpose(res)
-
-    abs_warn <- unlist(res$warnings)
-    res <- res$result
-    class(res) <- "eemlist"
-
-    #put inner filter effect corrected eems back into augmented eemlist
-    res <- lapply(1:length(eemlist), function(i){
-      eemlist[[i]]$x <- res[[i]]$x
-      attr(eemlist[[i]], "is_ife_corrected") <- TRUE
-      return(eemlist[[i]])
-    })
-
-    #write processing to readme
-    .write_readme_line("data was corrected for inner filter effects via 'ife_correct' function", "eem_ife_corrected", args)
-    if(trim){
+      eem <- eemR::eem_cut(eem, ex_rm, em_rm, exact = TRUE)
+      
       ex_range <- ifelse(length(ex_rm)>0, paste0(range(ex_rm), collapse=" - "),"")
       em_range <- ifelse(length(em_rm)>0, paste0(range(em_rm), collapse=" - "),"")
 
@@ -135,15 +75,68 @@ ife_correct <- function(eemlist, abslist, cuvle=1, arg_names=NULL){
 
       .write_readme_line(paste0("   warning: removed the following wavelengths in EEM's to match absorbance data wavelengths\n\texcitation: ",
                          ex_range, "\n\temission: ", em_range, "\n"), "eem_ife_corrected", NULL, append=TRUE)
-
     }
 
-    if(length(abs_warn) > 0){
-      warn <- sapply(abs_warn, warning)
-      abs_warn <- gsub("\n", "\n   ", abs_warn)
+    # Double-check the sample wavelengths overlap
+    if (!all(is_between(range(eem$em), min(abs_wl), max(abs_wl)))) {
+        stop("absorbance wavelengths are not in the range of\n         emission wavelengths",
+             call. = FALSE)
+      }
+      
+    if (!all(is_between(range(eem$ex), min(abs_wl), max(abs_wl)))) {
+        stop("absorbance wavelengths are not in the range of\n         excitation wavelengths",
+             call. = FALSE)
+      }
+
+    
+    # Create a function that gets an absorbance from a given wavelength
+    # Use splinefun for prediction since Excitation and Emission Wavelengths
+    # may not exactly match absorbance wavelengths.
+    abs_at_wl <- stats::splinefun(abs_wl, abs$data[,2])
+
+    # Matrix of summed absorbances at EX and EM wavelengths
+    ex_abs <- abs_at_wl(eem$ex)
+    em_abs <- abs_at_wl(eem$em)
+    sum_absorbance <- outer(em_abs, ex_abs, FUN = "+") / cuvle
+
+    # Warn if any of sum_absorbance > 1.5
+    warn_threshold <- 1.5
+    max_abs <- max(sum_absorbance)
+    if (max_abs > warn_threshold) {
+      dilution_suggestion <- ceiling(max_abs / warn_threshold)
+      abs_warn <- warning(eem$sample, ": Total absorbance is > 1.5 (Atotal = ", max_abs,
+          ")\n", "A ", dilution_suggestion, "-fold dilution is recommended.\n",
+          sep = "")
+      abs_warn
       .write_readme_line(paste(c("   warning: ", abs_warn), collapse=""), "eem_ife_corrected", NULL, append=TRUE)
     }
 
-    class(res) <- "eemlist"
-    return(res)
+    # Check the matrix sizes match and correct the eems
+    stopifnot(all(dim(sum_absorbance) == dim(eem$x)))
+    ife_correct_multipliers <- 10^(sum_absorbance / 2)
+    eem$x <- eem$x * ife_correct_multipliers
+    attr(eem, "is_ife_corrected") <- TRUE
+
+    return(eem)
+  }
+  
+  #collect arguments for readme, and to put into the following functions
+  if(is.null(arg_names)){
+    args <- list(cuvle = cuvle)
+  } else {
+    args <- arg_names
+  }
+
+  res <- Map(
+    correct_eem_for_ife,
+    eem = eemlist,
+    abs = abslist,
+    cuvle = cuvle
+  )
+  
+  #write processing to readme
+  .write_readme_line("data was corrected for inner filter effects via 'ife_correct' function", "eem_ife_corrected", args)
+
+  class(res) <- "eemlist"
+  return(res)
 }

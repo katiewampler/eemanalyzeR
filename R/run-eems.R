@@ -153,10 +153,6 @@ run_eems <- function(
     #will remove blanks from eems in the add_blanks function
   eems <- add_blanks(eems, blanklist)
 
-  # Correct the eems and absorbance for dilutions
-  eems <- correct_dilution(eems)
-  processed_abs <- correct_dilution(abs)
-
   # Subtract the Blank
   eems <- subtract_blank(eem = eems)
   # Remove Scattering
@@ -171,13 +167,15 @@ run_eems <- function(
   # Correct for inner filter effects
   eems <- ife_correct(
     eemlist = eems,
-    processed_abs,
+    abslist = abs,
     cuvle = get_cuvle(.fnenv)
   )
   # Normalize by Raman area
   eems <- raman_normalize(eemlist = eems)
-  # Correct for any dilutions
-  eems <- correct_dilution(x = eems)
+
+  # Correct the eems and absorbance for dilutions
+  eems <- correct_dilution(eems)
+  processed_abs <- correct_dilution(abs)
 
   # Clip EEMs to just the region you care about
   ex_rm <- unique(get_sample_info(eems, "ex")[get_sample_info(eems, "ex") < get_ex_clip(.fnenv)[1] | get_sample_info(eems, "ex") > get_ex_clip(.fnenv)[2]])
