@@ -56,7 +56,8 @@ Suggests:
     testthat (>= 3.3.0),
     withr,
     readxl,
-    lobstr
+    lobstr, 
+    xfun
 VignetteBuilder: 
     knitr
 Config/testthat/edition: 3

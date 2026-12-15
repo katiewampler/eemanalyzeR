@@ -60,11 +60,8 @@ set_readme <-function(val){.pkgenv[["readme"]] <- val}
 #' The readme tracks the processing steps applied to the dataset and is stored
 #' as an object called `readme` in the package environment.
 #'
-#' @export
-#'
+#' @noRd
 #' @returns None (invisible NULL).
-#' @examples
-#' print_readme()
 print_readme <- function(){
   readme <- get_readme()[!is.na(get_readme())]
 
