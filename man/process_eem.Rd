@@ -74,8 +74,7 @@ Processing steps are tracked in two ways:
 \item Each sample has an attribute that records its processing steps.
 You can view this using \code{attributes(eem)}.
 \item Overall processing steps are recorded in a \code{readme} variable
-(accessible using \code{\link[=print_readme]{print_readme()}}) or exported as the \code{readme.txt} file
-using \code{\link[=export_data]{export_data()}}.
+exported as the \code{readme.txt} file using \code{\link[=export_data]{export_data()}}.
 }
 }
 }

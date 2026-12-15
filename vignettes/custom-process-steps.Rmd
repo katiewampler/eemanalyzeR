@@ -9,9 +9,7 @@ vignette: >
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
+  collapse = TRUE)
 ```
 
 # Setting up Processing Defaults
@@ -118,9 +116,9 @@ To restore your `user_config` back to the package defaults, you can use
 can attempt to repair it using `repair_user_config`, which will check
 for invalid or missing values and replace them with package defaults.
 
-> To prevent fully overwriting any old settings, your last old file will
-> be saved in the same location with the extension `.backup` appended to
-> the file name.
+**To prevent fully overwriting any old settings, your last old file will
+be saved in the same location with the extension `.backup` appended to
+the file name.**
 
 <br>
 
@@ -158,7 +156,7 @@ Defaults Needed?]). The unique methods consist of:
   can also specify a different directory to store your QA/QC files in,
   but you will need to manually update your `user_config`.
 
-  > If there are multiple sets of QA/QC files detected in your
-  > `qaqc_dir` when processing, the code will prompt you to select the
-  > method you want to use, this will be used for that processing run
-  > only.
+  **If there are multiple sets of QA/QC files detected in your
+  `qaqc_dir` when processing, the code will prompt you to select the
+  method you want to use, this will be used for that processing run
+  only.**

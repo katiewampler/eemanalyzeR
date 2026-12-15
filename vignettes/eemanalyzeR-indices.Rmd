@@ -494,7 +494,7 @@ Chemistry, 51(4), 325-346.
 
 Cory, R. M., & McKnight, D. M. (2005). Fluorescence Spectroscopy Reveals
 Ubiquitous Presence of Oxidized and Reduced Quinones in Dissolved
-Organic Matter. Environmental Science & Technology, 39(21), 8142–8149.
+Organic Matter. Environmental Science & Technology, 39(21), 8142-8149.
 <https://doi.org/10.1021/es0506962>
 
 Gabor, R. S., Baker, A., McKnight, D. M., & Miller, M. P. (2014).
@@ -538,7 +538,7 @@ Acta, 337(2), 133-149.
 Rostad, C. E., Martin, B. S., Barber, L. B., Leenheer, J. A., & Daniel,
 S. R. (2000). Effect of a Constructed Wetland on Disinfection
 Byproducts:  Removal Processes and Production of Precursors.
-Environmental Science & Technology, 34(13), 2703–2710.
+Environmental Science & Technology, 34(13), 2703-2710.
 <https://doi.org/10.1021/es9900407>
 
 Serène, L., Mazzilli, N., Batiot-Guilhe, C., Emblanch, C., Gillon, M.,

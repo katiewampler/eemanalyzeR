@@ -64,8 +64,8 @@ run_eems <- function(
 
   # REQUIRED ARGUMENTS (bare minimum)
   input_dir,
+  output_dir,
   # Optional arguments
-  output_dir = NA,
   filename = NA,
   interactive = TRUE,
   blanklist = NULL,

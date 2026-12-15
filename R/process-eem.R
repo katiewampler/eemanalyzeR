@@ -38,8 +38,7 @@
 #' - Each sample has an attribute that records its processing steps.
 #'   You can view this using `attributes(eem)`.
 #' - Overall processing steps are recorded in a `readme` variable
-#'   (accessible using [print_readme()]) or exported as the `readme.txt` file
-#'   using [export_data()].
+#'   exported as the `readme.txt` file using [export_data()].
 #'
 #'
 #' @return An `eemlist` object with processed and corrected EEMs.

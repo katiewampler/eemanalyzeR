@@ -9,9 +9,7 @@ vignette: >
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
+  collapse = TRUE)
 ```
 
 `eemanalyzeR` is an R package providing tools for processing and
@@ -174,7 +172,7 @@ cat(tree_output, sep = "\n")
   ```{r echo=FALSE}
   data_file <- readRDS("eemanalyzeR-example/processed_data_eemanalyzeR-example.rds")
 
-  if (requireNamespace("lobstr", quietly = TRUE)) {
+  if(requireNamespace("lobstr", quietly = TRUE)){
      lobstr::tree(data_file, max_depth = 1)
   }
 

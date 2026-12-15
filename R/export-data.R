@@ -6,8 +6,7 @@
 #' @param eemlist An `eemlist` object.
 #' @param abslist An `abslist` object.
 #' @param filename A character string, used for file names.
-#' @param output_dir Path to save the data. Defaults to a temporary directory
-#'   if not specified.
+#' @param output_dir Path to save the data. Required.
 #' @param meta A `data.frame` containing sample metadata.
 #' @param eem_plot If `NULL`, EEM plots will not be exported. If a
 #'   list of plots is provided, they are saved as `.png` files. See [plot.eemlist()] for plotting.
@@ -45,10 +44,10 @@
 #'   abs_plot = abs_plot,
 #'   meta = metadata
 #' )
-export_data <- function(eemlist, abslist, filename,
+export_data <- function(eemlist, abslist, filename, output_dir,
                         meta = NULL, indices = NULL,
                         eem_plot = NULL, abs_plot = NULL, spectra_to_csv = FALSE,
-                        sum_plot = TRUE, output_dir = NA) {
+                        sum_plot = TRUE ) {
   stopifnot(
     .is_eemlist(eemlist), .is_abslist(abslist), is.data.frame(meta) | is.null(meta),
     is.list(indices) | is.null(indices), is.list(eem_plot) | is.null(eem_plot),
@@ -72,9 +71,6 @@ export_data <- function(eemlist, abslist, filename,
 
 
   # if no output_dir is specified get the temp directory
-  if (is.na(output_dir)) {
-    output_dir <- file.path(tempdir(), filename)
-  }
   if (!dir.exists(file.path(output_dir))) {
     dir.create(file.path(output_dir))
   }
