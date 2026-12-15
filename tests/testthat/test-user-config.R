@@ -46,10 +46,8 @@ test_that("User Config can be correctly loaded",
     # Set up testing environment
     dummy_dir <- withr::local_tempdir()
     dummy_config_path <- file.path(dummy_dir, "user-config.yaml")
-    file.copy(
-      file.path(system.file("extdata", package = "eemanalyzeR"),"eemanalyzeR-config.yaml"),
-      dummy_config_path
-    )
+    reset_user_config(dummy_config_path) #put config file in temp file
+
     template_config <- yaml::read_yaml(dummy_config_path)
     # Create a test environment
     .testenv <- rlang::env_clone(.pkgenv, parent = rlang::caller_env())
@@ -108,7 +106,7 @@ test_that("User Config can be correctly loaded",
         # No error for missing package version
         expect_no_error(suppressWarnings(load_user_config(file.path(dummy_dir, "missingversion_config.yaml"), env = .testenv)))
         # Loading the config correctly modifies the session config
-        modify_session_config(abs_file_ext = "testtext", env = .testenv)
+        expect_warning(modify_session_config(abs_file_ext = "testtext", env = .testenv))
         # No error in the template config
         expect_no_error(load_user_config(env = .testenv))
         expect_equal(list_session_config(env = .testenv)$abs_file_ext, template_config$abs_file_ext)
@@ -139,8 +137,8 @@ test_that("Reset and repair stamp current package version", {
       )
 
       # Stale version survives simple edits until an explicit repair/reset
-      suppressPackageStartupMessages(edit_user_config(package_version = "eemanalyzeR 0.0.0", interactive = FALSE))
-      suppressPackageStartupMessages(edit_user_config(abs_file_ext = "csv", interactive = FALSE))
+      expect_warning(suppressPackageStartupMessages(edit_user_config(package_version = "eemanalyzeR 0.0.0", interactive = FALSE)))
+      expect_warning(suppressPackageStartupMessages(edit_user_config(abs_file_ext = "csv", interactive = FALSE)))
       expect_identical(
         suppressPackageStartupMessages(read_user_config())$package_version,
         "eemanalyzeR 0.0.0"

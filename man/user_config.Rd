@@ -70,5 +70,8 @@ in the eemanalyzeR user config are valid options that match the template include
 }
 }
 \examples{
-load_user_config()
+temp_config_path <- file.path(tempdir(), "user-config.yaml")
+reset_user_config(temp_config_path)
+load_user_config(temp_config_path)
+unlink(temp_config_path)
 }

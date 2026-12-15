@@ -10,18 +10,18 @@
 #' @param ... for `edit_user_config` potential parameter names and values to apply to the user config. Only if interactive = FALSE
 #' @param interactive for `edit_user_config` defaults to TRUE, which will open the user config file for manual editing.
 #'                    If FALSE, it attempts to apply the values provided in `...`
-#' 
+#'
 #' @details
 #' - **edit_user_config** opens up `user-config.yaml` for manual editing or applies the named arguments supplied as `...` to the user config file.
 #' - **reset_user_config**  overwrites the data processing options in the user configuration file back to
 #'                          the default configuration of the eemanalyzeR package. These defaults are documented in data.R under "default_config".
 #'                          This function is provided in case the user has a malformed configuration file or wants to revert back to default processing
 #'                          settings after experimenting with modifying the settings using `edit_user_config`.
-#' - **read_user_config** will read the options from the user config path as an R object but does not apply to the session. 
-#'                        This function is used as a helper to read what's in the stored user configuration file and return it as a 
-#'                        list before validating the config and applying it to the current session. Usually the user wants to use 
+#' - **read_user_config** will read the options from the user config path as an R object but does not apply to the session.
+#'                        This function is used as a helper to read what's in the stored user configuration file and return it as a
+#'                        list before validating the config and applying it to the current session. Usually the user wants to use
 #'                        `load_user_config` since that function reads the config, checks it, then applies it to the current session.
-#' - **validate_user_config** reads the user config and checks the options are valid and warns the user about invalid options. It checks that all settings 
+#' - **validate_user_config** reads the user config and checks the options are valid and warns the user about invalid options. It checks that all settings
 #'                            in the eemanalyzeR user config are valid options that match the template included with the package.
 #' - **load_user_config** will apply the options from `user-config.yaml` to the current session.
 #' - **repair_user_config** will attempt to repair the user configuration file by merging the valid user configuration file with the default configuration file.
@@ -33,14 +33,17 @@
 #' - **validate_user_config** invisibly returns TRUE if the configuration is valid, otherwise returns an error
 #' - **load_user_config** will apply the options from `user-config.yaml` to the current session.
 #' - **repair_user_config** invisibly returns the repaired user config
-#' 
+#'
 #' @export
 #' @md
 #' @rdname user_config
 #' @name user_config
 #'
 #' @examples
-#' load_user_config()
+#' temp_config_path <- file.path(tempdir(), "user-config.yaml")
+#' reset_user_config(temp_config_path)
+#' load_user_config(temp_config_path)
+#' unlink(temp_config_path)
 edit_user_config <- function(..., interactive = TRUE, user_config_file = .user_config_path()) {
   default_user_config <- .default_config()
 
@@ -58,7 +61,7 @@ edit_user_config <- function(..., interactive = TRUE, user_config_file = .user_c
     # Capture the varargs as a list
     newdefaults <- rlang::list2(...)
     # Add the new variables to the old config
-    old_config <- suppressPackageStartupMessages(read_user_config())
+    old_config <- suppressPackageStartupMessages(read_user_config(user_config_file))
     new_config <- utils::modifyList(old_config, newdefaults, keep.null = TRUE)
 
     # validate and then write the yaml out
@@ -71,7 +74,7 @@ edit_user_config <- function(..., interactive = TRUE, user_config_file = .user_c
     badproblems <- any(!sapply(problem_msg[names(problem_msg) != "mismatch_version"], is.null, simplify = TRUE))
     if(badproblems) {
       stop("Error: Bad options applied to config. New config not saved. See warning messages above for details.")
-    } else{ 
+    } else{
       .write_config_yaml(new_config, user_config_file)
       packageStartupMessage("Changes to user configuration applied, please re-load the new user config using `load_user_config`")
       invisible(new_config)
@@ -88,7 +91,8 @@ reset_user_config <- function(user_config_file = .user_config_path()) {
   file.copy(file.path(system.file("extdata", package = "eemanalyzeR"), "eemanalyzeR-config.yaml"),
           user_config_file)
   # Copy the installed package version into the config
-  suppressPackageStartupMessages(edit_user_config(package_version = .eemanalyzeR_ver(), interactive = FALSE))
+  suppressPackageStartupMessages(edit_user_config(package_version = .eemanalyzeR_ver(), interactive = FALSE,
+                                                  user_config_file = user_config_file))
   packageStartupMessage("Created user configuration file: ", user_config_file)
 
   return(invisible(suppressPackageStartupMessages(read_user_config(user_config_file))))
@@ -131,7 +135,7 @@ validate_user_config <- function(user_config_file = .user_config_path()) {
 #' @rdname user_config
 #' @export
 load_user_config <- function(user_config_file = .user_config_path(), env = .pkgenv) {
-  
+
   # First Validate the user config
   valid_user_config <- validate_user_config(user_config_file)
 
@@ -145,8 +149,8 @@ load_user_config <- function(user_config_file = .user_config_path(), env = .pkge
 #' @rdname user_config
 #' @export
 repair_user_config <- function(user_config_file = .user_config_path()) {
-  
-  # if user_config_file 
+
+  # if user_config_file
   if (!file.exists(user_config_file)) {
     reset_user_config()
     return(invisible(NULL))
@@ -165,7 +169,7 @@ repair_user_config <- function(user_config_file = .user_config_path()) {
   if(is.list(validation) && !has_stale_version) {
     message("User config is valid, no repair needed.")
     return(invisible(user_config))
-  }  
+  }
 
   # The only things we can repair are:
   # bad data types    - replace with default value
@@ -179,7 +183,7 @@ repair_user_config <- function(user_config_file = .user_config_path()) {
 
   # Messages about the repair
   # We could tailor messages to specific types of repair (bad_types, bad lengths, invalid_options) in future
-  packageStartupMessage("Attempting to repair configuration options: ", 
+  packageStartupMessage("Attempting to repair configuration options: ",
     paste(bad_types, bad_lengths, invalid_options, stale_version, collapse = ", ")
   )
 
@@ -206,7 +210,7 @@ repair_user_config <- function(user_config_file = .user_config_path()) {
   anyproblems <- any(!sapply(problem_msg[names(problem_msg) != "mismatch_version"], is.null, simplify = TRUE))
   if(anyproblems) {
     stop("Error: repairing config failed. New config not saved. See warning messages above for details and manually fix the config file.")
-  } else{ 
+  } else{
     message("Repair attempt success! Writing user config to: ", user_config_file)
     .write_config_yaml(new_config, user_config_file)
   }
