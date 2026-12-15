@@ -40,6 +40,7 @@
 #'   eemlist = example_processed_eems,
 #'   abslist = example_processed_abs,
 #'   filename = "eemanalyzeR_example",
+#'   output_dir = withr::local_tempdir(),
 #'   eem_plot = eem_plots,
 #'   abs_plot = abs_plot,
 #'   meta = metadata

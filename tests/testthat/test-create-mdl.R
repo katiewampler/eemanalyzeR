@@ -57,9 +57,7 @@ test_that("mdls are exported when dir is NA and not updated", {
 test_that("mdls are exported when dir is NA and updated",{
   dummy_dir <- withr::local_tempdir()
   dummy_config_path <- file.path(dummy_dir, "user-config.yaml")
-  file.copy(
-    file.path(system.file("extdata", package = "eemanalyzeR"),"eemanalyzeR-config.yaml"),
-    dummy_config_path)
+  reset_user_config(dummy_config_path) #put config file in temp file
   with_mocked_bindings(
     code = {
       #setting qaqc_dir to NA while creating should trigger asking to fill

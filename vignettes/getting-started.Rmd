@@ -112,11 +112,13 @@ function. At a minimum this requires the following arguments:
 
 ```{r eval=FALSE}
   run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"),
+           output_dir = file.path(tempdir(), "eemanalyzeR-example"),
            filename = "eemanalyzeR-example")
 ```
 
 ```{r eval=TRUE, message=FALSE, warning=FALSE, include=FALSE}
   run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"),
+           output_dir = file.path(tempdir(), "eemanalyzeR-example"),
            filename = "eemanalyzeR-example", interactive = FALSE,
            qaqc_dir = system.file("extdata", package = "eemanalyzeR"))
 ```
