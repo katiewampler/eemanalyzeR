@@ -6,7 +6,7 @@
 \usage{
 run_eems(
   input_dir,
-  output_dir = NA,
+  output_dir,
   filename = NA,
   interactive = TRUE,
   blanklist = NULL,

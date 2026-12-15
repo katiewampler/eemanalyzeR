@@ -1,18 +1,18 @@
 # File to set up file structure and configuration during install/update
 
-.check_eemanalyzeR_install <- function(install_dir = .user_data_dir()) {
-
-  # Check if the directory exists and if it doesn't exist run the first install
-  if (!dir.exists(install_dir)) {
-    packageStartupMessage(
-      "Installing eemanalyzeR package into: ", install_dir
-    )
-    dir.create(install_dir, recursive = TRUE)
-    reset_user_config(.user_config_path())
-  }
-  # We always return the install_dir
-  return(install_dir)
-}
+# .check_eemanalyzeR_install <- function(install_dir = .user_data_dir()) {
+#
+#   # Check if the directory exists and if it doesn't exist run the first install
+#   if (!dir.exists(install_dir)) {
+#     packageStartupMessage(
+#       "Installing eemanalyzeR package into: ", install_dir
+#     )
+#     dir.create(install_dir, recursive = TRUE)
+#     reset_user_config(.user_config_path())
+#   }
+#   # We always return the install_dir
+#   return(install_dir)
+# }
 
 
 .check_user_config_exists <- function(user_config_file = .user_config_path()) {
@@ -37,7 +37,7 @@
 
   # Logic for checking the user config package version
   if(is.null(user_config$package_version) ||
-    is.na(user_config$package_version)    || 
+    is.na(user_config$package_version)    ||
     user_config$package_version != .eemanalyzeR_ver()) {
     packageStartupMessage(
       "NOTE: Your user configuration file is from an older version of eemanalyzeR."
@@ -67,8 +67,8 @@
 
 rlang::on_load({
 
-  # 1) Check if the user data directory exists
-  install_dir <- .check_eemanalyzeR_install()
+  # # 1) Check if the user data directory exists
+  # install_dir <- .check_eemanalyzeR_install()
 
   # 2) Check the user config exists
   user_config_exists <- .check_user_config_exists()
