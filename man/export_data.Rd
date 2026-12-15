@@ -8,13 +8,13 @@ export_data(
   eemlist,
   abslist,
   filename,
+  output_dir,
   meta = NULL,
   indices = NULL,
   eem_plot = NULL,
   abs_plot = NULL,
   spectra_to_csv = FALSE,
-  sum_plot = TRUE,
-  output_dir = NA
+  sum_plot = TRUE
 )
 }
 \arguments{
@@ -23,6 +23,8 @@ export_data(
 \item{abslist}{An \code{abslist} object.}
 
 \item{filename}{A character string, used for file names.}
+
+\item{output_dir}{Path to save the data. Required.}
 
 \item{meta}{A \code{data.frame} containing sample metadata.}
 
@@ -40,9 +42,6 @@ written to \code{output_dir} as \code{.csv} files.}
 
 \item{sum_plot}{Logical. If \code{TRUE}, individual plots are exported as a single large figure
 along with the individual plots.}
-
-\item{output_dir}{Path to save the data. Defaults to a temporary directory
-if not specified.}
 }
 \value{
 A list of the processed data which is also saved to the output directory specified.
