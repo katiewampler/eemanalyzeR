@@ -2,6 +2,23 @@
 
 # eemanalyzeR
 
+# eemanalyzeR 1.4.3
+
+(2026-12-15)
+
+- Addressing various CRAN concerns that don't impact user functionality
+  (#34, #33, #32)
+
+- Removed the default output filepath for `run_eems` and `export_eems`
+  to satisify CRAN requirements (#35)
+
+- Upon package install/loading, the configuration file will no longer be
+  created by default to satisify CRAN requirements (#35)
+
+  - In order to create a custom configuration file you must now use the
+    `reset_user_config` function to create this file in
+    `AppData/Local/eemanalyzeR/eemanalyzeR`.
+
 # eemanalyzeR 1.4.2
 
 (2026-10-21)
