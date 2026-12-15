@@ -60,4 +60,4 @@ would create a fresh config file in `AppData/Local/eemanalyzeR/eemanalyzeR` on p
 to create a config file in that location, the user is prompted to run `reset_user_config` or use the
 default package configuration.
 - We double checked all examples, tests, and vignettes to ensure they are no longer writing to the user's home filespace. 
-- I believe we have satisified this requirement but let us know if there are additional concerns. 
+- I believe we have satisfied this requirement but let us know if there are additional concerns. 
