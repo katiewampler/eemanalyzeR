@@ -1,5 +1,6 @@
 ## code to prepare `DATASET` dataset goes here
 library(pbapply)
+library(boxrdrive)
 
 #get full size example files ------
 downscale_eems <- function(file, factor=6){
@@ -34,7 +35,7 @@ downscale_eems <- function(file, factor=6){
 
     #check for manual format, if so deal with differently
     if(grepl("nm\tuA", data[2])){
-      end_abs <- grep("Wavelength\t", data)[2]
+      end_abs <- length(data)
       data <- c(data[1:3],data[seq(4, end_abs, 6)])
     }else{
       data <- data[seq(1, length(data), 6)]
@@ -44,6 +45,7 @@ downscale_eems <- function(file, factor=6){
   }}
 
 files <- list.files("data-raw/fullsize-data", pattern=".dat", full.names = TRUE)
+
 
 #downscale and save
 for(x in files){
@@ -68,8 +70,8 @@ for(x in files){
     output_dir <- "data-raw/long-term-standards/blanks"
 
   #load in to downscale for example data
-    #meta <- read.csv(file.path(output_dir, "merged-blk-metadata.csv"))
-    #example_dat <- meta$data_identifier[50:55]
+    meta <- read.csv(file.path(output_dir, "merged-blk-metadata.csv"))
+    example_dat <- meta$data_identifier[50:55]
     #"2023_01_06_BLK2301061" "2023_01_06_BLK2301062" "2023_01_09_BLK2301091" "2023_01_09_BLK2301092" "2023_02_23_BLK2302231" "2023_02_23_BLK2302232"
 
     dat_files <- list.files(output_dir, recursive = TRUE)
@@ -87,9 +89,9 @@ for(x in files){
     }
 
     #write metadata
-      # blk_meta <- meta[50:55,]
-      # blk_meta$data_identifier <- paste0("longtermblank", 1:length(example_dat))
-      # write.csv(blk_meta, "inst/extdata/long-term-blanks/longtermblank-metadata.csv", row.names=FALSE, quote=FALSE)
+       blk_meta <- meta[50:55,]
+       blk_meta$data_identifier <- paste0("longtermblank", 1:length(example_dat))
+       write.csv(blk_meta, "inst/extdata/long-term-blanks/longtermblank-metadata.csv", row.names=FALSE, quote=FALSE)
 
   #make a test mdl file for functions
     create_mdl(file.path(system.file("extdata", package = "eemanalyzeR"), "long-term-blanks"),
@@ -110,9 +112,9 @@ for(x in files){
     #"2023_03_24b_postTea230324" "2023_06_12_preTea230612"   "2023_06_12_postTea230612"  "2023_06_12b_preTea230612"  "2023_06_13_preTea230613"  "2023_06_13_postTea230613"
 
     #write metadata
-      # blk_meta <- meta[50:55,]
-      # blk_meta$data_identifier <- paste0("longterm-checkstd", 1:length(example_dat))
-      # write.csv(blk_meta, "inst/extdata/long-term-std/longterm-checkstd-metadata.csv", row.names=FALSE, quote=FALSE)
+      blk_meta <- meta[50:55,]
+      blk_meta$data_identifier <- paste0("longterm-checkstd", 1:length(example_dat))
+      write.csv(blk_meta, "inst/extdata/long-term-std/longterm-checkstd-metadata.csv", row.names=FALSE, quote=FALSE)
 
     #make a test tea file for functions
     create_std(file.path(system.file("extdata", package = "eemanalyzeR"), "long-term-std"),
@@ -170,11 +172,13 @@ for(x in files){
   # pull all the blank plots from PNNL-DOM to get some examples of what to look for
 
   #get only blank for tea since others should be dups
-  blk <- list.files("T:/Research/Aqualog_Data/2_PNNL_DOM", pattern = "preTea[0-9]{1,}_1_[1-9]s_blank.dat", recursive = TRUE)
-  file.copy(file.path("T:/Research/Aqualog_Data/2_PNNL_DOM", blk), file.path(fs::path_home(), "Downloads/blkdat"))
+  aqualog_path <- file.path(box_drive(),"FEWS_Box/Lab-work/Aqualog/instrument-exports/2_PNNL_DOM")
+  blk <- list.files(aqualog_path, pattern = "preTea[0-9]{1,}_1_[1-9]s_blank.dat", recursive = TRUE)
+  dir.create(file.path(tempdir(), "blkdat"))
+  file.copy(file.path(aqualog_path, blk), file.path(tempdir(), "blkdat"))
 
   #read in so we can check
-  eem <- eem_dir_read(file.path(fs::path_home(), "Downloads/blkdat"))
+  eem <- eem_dir_read(file.path(tempdir(), "blkdat"))
 
   #clip so we can see issues more clearly
   ex_clip = c(247, 450)
@@ -185,8 +189,7 @@ for(x in files){
   eem <- eemR::eem_cut(eem, ex = ex_rm, em = em_rm, exact = T)
 
   #find problem ones
-  eemanalyzeR:::plot_blank_and_ask(eem[41:50])
-
+  #eemanalyzeR:::plot_blank_and_ask(eem[41:50])
 
   #problem 1: blank contamination (broad)
   p1 <- plot(remove_scattering(eem[39], type = c(T, T, T, T), interpolate = c(F, F, F, F),width = c(16, 6, 30, 16)))
@@ -205,7 +208,7 @@ for(x in files){
   ggsave("vignettes/figures/good-blk.png", dpi=300, units="cm", height = 12, width=16)
 
 #remove directory
-  fs::dir_delete(file.path(fs::path_home(), "Downloads/blkdat"))
+  fs::dir_delete(file.path(tempdir(), "blkdat"))
 
 #create a copy of the config file for vignette -------
-  file.copy(file.path(system.file("extdata", package = "eemanalyzeR"), "eemanalyzeR-config.yaml"), "vignettes/figures")
+  file.copy(file.path(system.file("extdata", package = "eemanalyzeR"), "eemanalyzeR-config.yaml"), "vignettes/figures", overwrite = TRUE)
