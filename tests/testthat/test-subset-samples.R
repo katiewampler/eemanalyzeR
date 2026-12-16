@@ -15,7 +15,7 @@ test_that("subsetting samples by info works", {
 
   #if it doesn't match anything
     eem_subset <- subset_samples(example_eems, "sample", "noname", verbose = FALSE) # removes by default
-    expect_length(eem_subset, 8)
+    expect_length(eem_subset, 10)
 
   #if you ask for info that doesn't exist
     expect_error(eem_subset <- subset_samples(example_eems, "sample_id", "noname", verbose = FALSE))
@@ -28,9 +28,9 @@ test_that("subsetting samples by info works", {
     eemlist <- add_metadata(metadata, example_eems)
     names <- get_sample_info(eemlist, "sample_id")
     eem_subset <- subset_samples(eemlist, "sample_id", "BLANK", verbose = FALSE)
-    expect_length(eem_subset, 8)
+    expect_length(eem_subset, 10)
 
     eem_subset <- subset_samples(eemlist, "sample_id", "BLANK", ignore_case = TRUE, verbose = FALSE) # removes by default
-    expect_length(eem_subset, 6)
+    expect_length(eem_subset, 8)
 
 })

@@ -28,17 +28,16 @@
                                                   "integration_time_s", "raman_area_1s",
                                                   "analysis_date", "sample_name", "doc_mgL",
                                                   "notes", "blk_file", "blk_x"))
-      expect_equal(get_sample_info(augment_eemlist, "blk_file"),
-                   c("data-raw/B1S1ExampleBlankBEM.dat","data-raw/B1S2ExampleTeaStdBEM.dat",
-                     "data-raw/B1S3ExampleSampleBEM.dat", "data-raw/ManualExampleTeaWaterfallPlotBlank.dat"))
+      expected_blks <- c("data-raw/B1S1ExampleBlankBEM.dat","data-raw/B1S2ExampleTeaStdBEM.dat",
+                         "data-raw/B1S3ExampleSampleBEM.dat", "data-raw/B1S4ExampleSampleDilutionBEM.dat",
+                         "data-raw/ManualExampleTeaWaterfallPlotBlank.dat")
+      expect_equal(get_sample_info(augment_eemlist, "blk_file"), expected_blks)
       expect_equal(as.vector(augment_eemlist[[1]]$blk_x),as.vector(example_eems[[1]]$x))
 
       #matching is correct regardless of order
-      blanklist <- blanklist[c(3,1,2,4)]
+      blanklist <- blanklist[c(3,1,2,5,4)]
       augment_eemlist <- add_blanks(eemlist, blanklist)
-      expect_equal(get_sample_info(augment_eemlist, "blk_file"),
-                   c("data-raw/B1S1ExampleBlankBEM.dat","data-raw/B1S2ExampleTeaStdBEM.dat",
-                     "data-raw/B1S3ExampleSampleBEM.dat", "data-raw/ManualExampleTeaWaterfallPlotBlank.dat"))
+      expect_equal(get_sample_info(augment_eemlist, "blk_file"), expected_blks)
 
     })
 

@@ -1,3 +1,4 @@
+# TODO make sure dilution corrections are performed in the right place
 test_that("dilution corrections are performed", {
   expect_error(correct_dilution(example_eems), "metadata must be added to data to correct samples")
 

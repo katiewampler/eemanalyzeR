@@ -39,6 +39,7 @@ samples, so \strong{metadata must be added} beforehand using
 }
 \examples{
 eemlist <- add_metadata(metadata, example_eems)
+eemlist <- add_blanks(eemlist, subset_type(eemlist, "iblank")) #removes blanks so eems match abs
 abslist <- add_metadata(metadata, example_abs)
-correct_eem <- ife_correct(eemlist, abslist)
+ife_corrected_eem <- ife_correct(eemlist, abslist)
 }

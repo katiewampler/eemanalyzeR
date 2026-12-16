@@ -16,7 +16,7 @@ test_that("output is correct", {
   flags <- flag_missing(example_eems, ex=ex, em=em, all=FALSE)
   index <- format_index(example_eems, "test_index", vals, flags)
 
-  expect_equal(dim(index), c(8,4))
+  expect_equal(dim(index), c(10,4))
   expect_true(class(index) == "data.frame")
   expect_equal(colnames(index), c("sample_id", "sample_name", "index", "value"))
 
@@ -27,7 +27,7 @@ test_that("output is correct", {
 })
 
 test_that("flags are carried over", {
-  ex <- 240:260
+  ex <- 200:260 #wider than the range of some samples so all are partially missing
   em <- 300:320
   vals <- get_fluorescence(example_eems, ex, em, stat = "max")
   flags <- flag_missing(example_eems, ex=ex, em=em, all=FALSE)

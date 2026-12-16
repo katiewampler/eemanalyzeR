@@ -35,7 +35,7 @@
 #' blanklist <- subset_type(eemlist, "iblank")
 #' augment_eemlist <- add_blanks(eemlist, blanklist)
 add_blanks <- function(eemlist,
-                       blanklist) {
+                       blanklist = subset_type(eemlist, "iblank")) {
   stopifnot(
     "Invalid eemlist provided." = class(eemlist) %in% c("eemlist"),
     "Invalid blanklist provided: blanklist is not an eem or eemlist." = class(blanklist) %in% c("eem", "eemlist")

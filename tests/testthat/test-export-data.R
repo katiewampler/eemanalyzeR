@@ -28,7 +28,8 @@ test_that("data export works", {
     expect_true(all(file.exists(file.path(dir, files))))
 
     readme_file <- file.path(dir, files[1])
-    expect_equal(length(readLines(readme_file)), 30) #not 40 because here the indices haven't been written
+    #browser()
+    expect_equal(length(readLines(readme_file)), 27) #not 40 because here the indices haven't been written
     data <- readRDS(file.path(dir, files[2]))
     expect_equal(names(data), c("eemlist","abslist","readme","metadata","indices","eem_plot", "abs_plot"))
     expect_s3_class(data$metadata, "data.frame")
@@ -48,18 +49,18 @@ test_that("data export works", {
                                output_dir = dir), "Data successfully exported to")
 
     files <- paste0(c(paste0(c("absindices_", "fluorindices_", "summary_plots_", "absorbance_plot_"), prjname),
-                      c("B1S1ExampleBlankSEM", "B1S2ExampleTeaStdSEM", "B1S3ExampleSampleSEM", "ManualExampleTeaWaterfallPlotSample")), c(rep(".csv",2), rep(".png", 6)))
+                      c("B1S1ExampleBlankSEM", "B1S2ExampleTeaStdSEM", "B1S3ExampleSampleSEM", "B1S4ExampleSampleDilutionSEM", "ManualExampleTeaWaterfallPlotSample")), c(rep(".csv",2), rep(".png", 7)))
     expect_true(all(file.exists(file.path(dir, files))))
 
     abs_index <- read.csv(file.path(dir, files[1]))
     expect_true(all(!is.na(abs_index)))
-    expect_equal(dim(abs_index), c(4, 10))
+    expect_equal(dim(abs_index), c(5, 10))
 
     eem_index <- read.csv(file.path(dir, files[2]))
     expect_true(all(!is.na(eem_index)))
-    expect_equal(dim(eem_index), c(4, 27))
+    expect_equal(dim(eem_index), c(5, 27))
 
-    expect_equal(length(readLines(readme_file)), 44) #now 44 because here the indices have been written
+    expect_equal(length(readLines(readme_file)), 41) #now 41 because here the indices have been written
 
 
   #check writing to csv
@@ -72,7 +73,7 @@ test_that("data export works", {
                                abs_plot = abs_plots,
                                output_dir = dir,
                                spectra_to_csv = TRUE), "Data successfully exported to")
-    files <- c(paste0(c("B1S1ExampleBlankSEM", "B1S2ExampleTeaStdSEM", "B1S3ExampleSampleSEM", "ManualExampleTeaWaterfallPlotSample"), "_processed.csv"),
+    files <- c(paste0(c("B1S1ExampleBlankSEM", "B1S2ExampleTeaStdSEM", "B1S3ExampleSampleSEM", "B1S4ExampleSampleDilutionSEM", "ManualExampleTeaWaterfallPlotSample"), "_processed.csv"),
                 paste0("absorbance_processed_", prjname, ".csv"), paste0("metadata_", prjname, ".csv"))
 
     expect_true(all(file.exists(file.path(dir, files))))
@@ -80,7 +81,7 @@ test_that("data export works", {
     abs_data <- read.csv(file.path(dir, paste0("absorbance_processed_", prjname, ".csv")))
     eem_data <- read.csv(file.path(dir, "B1S2ExampleTeaStdSEM_processed.csv"))
 
-    expect_equal(dim(abs_data), c(32,5))
+    expect_equal(dim(abs_data), c(34,6))
     expect_equal(dim(eem_data), c(26,12))
 
     expect_equal(colnames(abs_data), c("wavelength", get_sample_info(abslist, "sample")))

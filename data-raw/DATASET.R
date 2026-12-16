@@ -35,7 +35,8 @@ downscale_eems <- function(file, factor=6){
 
     #check for manual format, if so deal with differently
     if(grepl("nm\tuA", data[2])){
-      end_abs <- length(data)
+      end_abs <- grep("Wavelength\t", data)[2]
+      if(is.na(end_abs)){end_abs <- length(data)} #only one table in file
       data <- c(data[1:3],data[seq(4, end_abs, 6)])
     }else{
       data <- data[seq(1, length(data), 6)]
@@ -147,10 +148,11 @@ for(x in files){
 
 #make files that are fully processed to prevent needing to do all the steps ------
   example_processed_abs <- add_metadata(metadata, example_abs)
-  example_processed_abs <- correct_dilution(example_processed_abs)
   example_processed_eems <- add_metadata(metadata, example_eems)
   example_processed_eems <- add_blanks(example_processed_eems, subset_type(example_processed_eems, "iblank"))
+  #process_eem needs abs that haven't been dilution corrected yet (ife correction comes first)
   example_processed_eems <- process_eem(example_processed_eems, example_processed_abs)
+  example_processed_abs <- correct_dilution(example_processed_abs)
 
   usethis::use_data(example_processed_eems, overwrite = T)
   usethis::use_data(example_processed_abs, overwrite = T)

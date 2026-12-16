@@ -1,8 +1,8 @@
 Type: Package
 Package: eemanalyzeR
 Title: Semi-Automated Processing of Excitation Emission Matrices
-Version: 1.4.2
-Date: 2026-11-09
+Version: 1.4.2.9000
+Date: 2026-12-15
 Authors@R: c(
     person("Katie A.", "Wampler",email="katie.wampler@oregonstate.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5584-7554")),
@@ -64,6 +64,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
 LazyData: true
-Config/roxygen2/version: 8.0.0
-RoxygenNote: 8.0.0
-
+Config/roxygen2/version: 8.1.0
