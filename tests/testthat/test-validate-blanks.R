@@ -10,7 +10,7 @@ test_that("Instrument blank is accepted and valid blanklist returned", {
   expect_true(class(valid_blanklist) == "eemlist")
   expect_true(all(get_sample_info(valid_blanklist, "sample") ==
                     c("B1S1ExampleBlankBEM", "B1S2ExampleTeaStdBEM",
-                      "B1S3ExampleSampleBEM",
+                      "B1S3ExampleSampleBEM", "B1S4ExampleSampleDilutionBEM",
                       "ManualExampleTeaWaterfallPlotBlank")))
 
 

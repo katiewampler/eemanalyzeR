@@ -13,6 +13,8 @@ test_that("correct values are returned", {
                 14917.394,
                 2918.078,
                 5732.431,
+                1996.960,
+                11425.150,
                 1168.224,
                 4900.536), tolerance=1e-3)
 
@@ -23,6 +25,8 @@ test_that("correct values are returned", {
     153.453184,
     11.477041,
     716.439407,
+    8.244911,
+    2843.357873,
     -5.11449407,
     91.0946064))
 
@@ -33,8 +37,10 @@ test_that("correct values are returned", {
                 1786567.5,
                 148781.0,
                 2490878.2,
+                122858.4,
+                10198703.6,
                 117149.99,
                 1019675.6), tolerance=1e-2)
 
-  expect_equal(get_fluorescence(example_eems, ex=100, em=100), rep("DATA01", 8))
+  expect_equal(get_fluorescence(example_eems, ex=100, em=100), rep("DATA01", 10))
 })

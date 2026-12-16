@@ -27,13 +27,13 @@ test_that("tea checks work", {
 
   #check when there are two tea samples
     abs <- example_processed_abs
-    abs[[4]] <- example_processed_abs[[2]]
-    abs[[4]]$sample_id <- "example_tea2"
+    abs[[5]] <- example_processed_abs[[2]]
+    abs[[5]]$sample_id <- "example_tea2"
     class(abs) <- "abslist"
 
     eems <- example_processed_eems
-    eems[[4]] <- example_processed_eems[[2]]
-    eems[[4]]$sample_id <- "example_tea2"
+    eems[[5]] <- example_processed_eems[[2]]
+    eems[[5]]$sample_id <- "example_tea2"
     class(eems) <- "eemlist"
 
     check <- check_std(eems, abs, qaqc_dir = system.file("extdata", package = "eemanalyzeR"))

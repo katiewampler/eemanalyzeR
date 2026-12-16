@@ -4,7 +4,7 @@
 \alias{add_blanks}
 \title{Check blanks and add to sample data}
 \usage{
-add_blanks(eemlist, blanklist)
+add_blanks(eemlist, blanklist = subset_type(eemlist, "iblank"))
 }
 \arguments{
 \item{eemlist}{An \code{eemlist} object.}

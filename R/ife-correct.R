@@ -31,6 +31,7 @@
 #'
 #' @examples
 #' eemlist <- add_metadata(metadata, example_eems)
+#' eemlist <- add_blanks(eemlist, subset_type(eemlist, "iblank")) #removes blanks so eems match abs
 #' abslist <- add_metadata(metadata, example_abs)
 #' ife_corrected_eem <- ife_correct(eemlist, abslist)
 
@@ -57,7 +58,9 @@ ife_correct <- function(eemlist, abslist, cuvle=1, arg_names=NULL){
     # Don't ife correct if they have been dilution corrected already
     stopifnot("Samples have already been dilution corrected, please do IFE correction first" = !attr(eem, "is_dil_corrected") & !attr(abs, "is_dil_corrected") )
 
-    
+    # Don't ife correct if they have been ife corrected already
+    stopifnot("Samples have already been inner filter corrected, please do not run again" = !attr(eem, "is_ife_corrected"))
+  
     # Clip the eem if necessary
     abs_wl <- abs$data[,1]
     ex <- eem$ex
