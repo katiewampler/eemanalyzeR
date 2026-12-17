@@ -19,7 +19,7 @@ Description: Processes and analyzes raw excitation-emission
     data.
 License: AGPL (>= 3)
 Copyright: Oregon State University and Battelle Memorial Institute 
-URL: https://github.com/katiewampler/eemanalyzeR, https://CRAN.R-project.org/package=eemanalyzeR
+URL: https://katiewampler.github.io/eemanalyzeR/, https://CRAN.R-project.org/package=eemanalyzeR
 BugReports: https://github.com/katiewampler/eemanalyzeR/issues
 Depends: 
     R (>= 4.5.0)
