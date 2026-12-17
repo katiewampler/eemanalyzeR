@@ -9,7 +9,7 @@ Types include instrument blanks, analytical blanks, check standards, and regular
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,13 +98,14 @@ the specified type(s). Default is <code>FALSE</code>.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="get_sample_info.html">get_sample_info</a></span><span class="op">(</span><span class="va">blk</span>, <span class="st">"sample"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "B1S1ExampleBlankBEM"                "B1S1ExampleBlankSEM"               </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S2ExampleTeaStdBEM"               "B1S3ExampleSampleBEM"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "ManualExampleTeaWaterfallPlotBlank"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "B1S4ExampleSampleDilutionBEM"       "ManualExampleTeaWaterfallPlotBlank"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get non-instrument blanks</span></span></span>
 <span class="r-in"><span><span class="va">nonblk</span> <span class="op">&lt;-</span> <span class="fu">subset_type</span><span class="op">(</span><span class="va">eem</span>, <span class="st">"iblank"</span>, negate <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="get_sample_info.html">get_sample_info</a></span><span class="op">(</span><span class="va">nonblk</span>, <span class="st">"sample"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "B1S1ExampleBlankSEM"                 "B1S2ExampleTeaStdSEM"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S3ExampleSampleSEM"                "ManualExampleTeaWaterfallPlotSample"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S3ExampleSampleSEM"                "B1S4ExampleSampleDilutionSEM"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "ManualExampleTeaWaterfallPlotSample"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

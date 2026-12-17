@@ -108,10 +108,8 @@ Processing steps are tracked in two ways:
 - Each sample has an attribute that records its processing steps. You
   can view this using `attributes(eem)`.
 
-- Overall processing steps are recorded in a `readme` variable
-  (accessible using
-  [`print_readme()`](https://katiewampler.github.io/eemanalyzeR/reference/print_readme.md))
-  or exported as the `readme.txt` file using
+- Overall processing steps are recorded in a `readme` variable exported
+  as the `readme.txt` file using
   [`export_data()`](https://katiewampler.github.io/eemanalyzeR/reference/export_data.md).
 
 ## Examples

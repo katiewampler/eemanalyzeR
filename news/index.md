@@ -1,5 +1,33 @@
 # Changelog
 
+## eemanalyzeR 1.4.3
+
+(2026-12-17)
+
+- Addressing various CRAN concerns that don’t impact user functionality
+  ([\#34](https://github.com/katiewampler/eemanalyzeR/issues/34),
+  [\#33](https://github.com/katiewampler/eemanalyzeR/issues/33),
+  [\#32](https://github.com/katiewampler/eemanalyzeR/issues/32))
+
+- Removed the default output filepath for `run_eems` and `export_eems`
+  to satisfy CRAN requirements
+  ([\#35](https://github.com/katiewampler/eemanalyzeR/issues/35)). This
+  now must be specified to output the data.
+
+- Upon package install/loading, the configuration file will no longer be
+  created by default to satisfy CRAN requirements
+  ([\#35](https://github.com/katiewampler/eemanalyzeR/issues/35))
+
+  - In order to create a custom configuration file you must now use the
+    `reset_user_config` function to create this file in
+    `AppData/Local/eemanalyzeR/eemanalyzeR`. Otherwise the defaults for
+    the package will be used. You can still modify configurations per
+    session or per call of `run_eems`.
+
+- Added UV 254 to the default indices calculated from the eemanalyzeR
+  method
+  ([\#36](https://github.com/katiewampler/eemanalyzeR/issues/36)).
+
 ## eemanalyzeR 1.4.2
 
 (2026-10-21)

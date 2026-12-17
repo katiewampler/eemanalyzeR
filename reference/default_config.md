@@ -170,11 +170,6 @@ A list of length 33:
   [`export_data()`](https://katiewampler.github.io/eemanalyzeR/reference/export_data.md).
   A character string, used to write output file names.
 
-- **output_dir**: Used by
-  [`export_data()`](https://katiewampler.github.io/eemanalyzeR/reference/export_data.md).
-  Path to save the data. Defaults to NA, which saves to a temporary
-  directory if not specified.
-
 - **spectra_to_csv**: Used by
   [`export_data()`](https://katiewampler.github.io/eemanalyzeR/reference/export_data.md).
   Logical. If `TRUE`, processed EEM and absorbance data and metadata are

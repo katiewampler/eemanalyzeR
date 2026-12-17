@@ -59,12 +59,13 @@ abslist <- example_processed_abs
 a254 <- eemanalyzeR::get_absorbance(abslist, 254) 
 a254 
 #> [1] "0.00054853647738303" "0.163215306070913"   "0.0806502356009794" 
-#> [4] "0.300921250392953"
+#> [4] "0.751638323178422"   "0.300921250392953"
 
 #specific absorbance at 254 nm
 suva254 <- eemanalyzeR::get_absorbance(abslist, 254, suva=TRUE) 
 suva254
-#> [1] "DOC01"            "DOC01"            "4.15722863922574" "DOC01"
+#> [1] "DOC01"            "DOC01"            "4.15722863922574" "DOC01"           
+#> [5] "DOC01"
 ```
 
 A similar function exists for getting fluorescence values from EEMs
@@ -84,17 +85,17 @@ eemlist <- example_processed_eems
 pA <- get_fluorescence(eemlist, ex=250:260, em=380:480, stat="max")
 pA
 #> [1] "0.0103767473213219" "0.280569719363857"  "0.340345670357128" 
-#> [4] "0.721431003125204"
+#> [4] "4.55187458952803"   "0.721431003125204"
 pD <- get_fluorescence(eemlist, ex=390, em=509, stat="max")
 pD 
 #> [1] "0.000304395508989419" "0.0199829245761789"   "0.0978435434033764"  
-#> [4] "0.0372706531424358"
+#> [4] "0.928654377293242"    "0.0372706531424358"
 
 #get sum of fluorescence across range of Peak A
 pA_sum <- get_fluorescence(eemlist, ex=250:260, em=380:480, stat="sum")
 pA_sum
 #> [1] "0.398846395176868" "15.4652173718784"  "29.1296537896885" 
-#> [4] "34.0595693438647"
+#> [4] "400.866596865448"  "34.0595693438647"
 ```
 
 Lastly, there is a function for getting spectral slopes:
@@ -106,7 +107,7 @@ needed, and return the spectral slope within a wavelength range.
 
 S275_295 <- get_abs_slope(abslist, lim=c(275,295))
 S275_295
-#> [1] 0.01654700 0.02306185 0.01302367 0.02306070
+#> [1] 0.01654700 0.02306185 0.01302367 0.01420153 0.02306070
 ```
 
   
@@ -149,26 +150,26 @@ denominator will result in an infinite value.
  rAT <- get_ratios(pA, pT)
  rAT
 #> [1] "1.72750162152655"  "0.423565751341601" "4.07129094367473" 
-#> [4] "0.450601408727671"
+#> [4] "3.35664960365779"  "0.450601408727671"
  
   #if Peak T is all 0, will return DATA_03 flag, indicating index couldn't 
     #calculated due to zero in denominator
     rAT <- get_ratios(pA, 0)
     rAT
-#> [1] "DATA03" "DATA03" "DATA03" "DATA03"
+#> [1] "DATA03" "DATA03" "DATA03" "DATA03" "DATA03"
  
 #calculate HIX 
   sum_high <- get_fluorescence(eemlist, ex=254, em=435:480, stat = "sum")
   sum_low <- get_fluorescence(eemlist, ex=254, em=300:345, stat="sum")
   HIX <- get_ratios(sum_high,sum_low)
   HIX
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
   
   #if sum_low is NA, will return DATA_01 flag indicating the index couldn't be 
     #calculated due to missing data
     HIX <- get_ratios(sum_high, NA)
     HIX
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
 ```
 
 There’s also a function that will flag indices that can’t be calculated
@@ -182,28 +183,28 @@ indices might be returning `NA` values.
 #checking absorbance data
   #data exists, so there are no flags, NA is returned
   flag_missing(abslist, wl=400) 
-#> [1] NA NA NA NA
+#> [1] NA NA NA NA NA
 
  #data doesn't exist
   flag_missing(abslist, wl=100)
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
   
  #some data exists, still calculate
   flag_missing(abslist, wl=100:254, all=FALSE)
-#> [1] "DATA02" "DATA02" "DATA02" "DATA02"
+#> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"
 
 #checking fluorescence data
   #data exists, so there are no flags, NA is returned
   flag_missing(eemlist, ex=270:280, em=300:320) 
-#> [1] NA NA NA NA
+#> [1] NA NA NA NA NA
   
   #data doesn't exist
   flag_missing(eemlist, ex=100:150, em=300:320) 
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
   
   #some data exists, still calculate
   flag_missing(eemlist, ex=100:350, em=300:320, all=FALSE) 
-#> [1] "DATA02" "DATA02" "DATA02" "DATA02"
+#> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"
 ```
 
 You may also want to flag values below the method detection limit (MDL)
@@ -296,11 +297,18 @@ function.
   flags <- flag_missing(eemlist, ex=ex, em=em, all=FALSE)
   index_formatted <- format_index(eemlist, "test_index", vals, flags)
   index_formatted
-#>          sample_id    sample_name      index                       value
-#> 1     ExampleBlank Sample Blank 1 test_index 0.000532084537187436_DATA02
-#> 2    ExampleTeaStd  PreTea 1% SRM test_index    0.520903992822664_DATA02
-#> 3    ExampleSample Example Sample test_index   0.0851942070835534_DATA02
-#> 4 ManualExampleTea     1% SRM tea test_index     1.48625281995149_DATA02
+#>               sample_id            sample_name      index
+#> 1          ExampleBlank         Sample Blank 1 test_index
+#> 2         ExampleTeaStd          PreTea 1% SRM test_index
+#> 3         ExampleSample         Example Sample test_index
+#> 4 ExampleSampleDilution Example Diluted Sample test_index
+#> 5      ManualExampleTea             1% SRM tea test_index
+#>                         value
+#> 1 0.000532084537187436_DATA02
+#> 2    0.520903992822664_DATA02
+#> 3   0.0851942070835534_DATA02
+#> 4    0.871913253205636_DATA02
+#> 5     1.48625281995149_DATA02
 ```
 
 ## Example 1
@@ -346,7 +354,7 @@ eemlist <- example_processed_eems
 get_ratios(get_fluorescence(eemlist, zhang_indices$TSoI$ex[1], zhang_indices$TSoI$em[1]), 
            get_fluorescence(eemlist, zhang_indices$TSoI$ex[2], zhang_indices$TSoI$em[2]))
 #> [1] "4.93586355290846"  "0.528716173072744" "3.87515734359415" 
-#> [4] "0.48620210278511"
+#> [4] "3.27041843512221"  "0.48620210278511"
 ```
 
 To get all the indices let’s use the lapply function.
@@ -418,19 +426,22 @@ have any absorbance data we’ll just make it NA.
 #> [1] NA
 #> 
 #> $eem_index
-#>           sample_id    sample_name index             value
-#> 1      ExampleBlank Sample Blank 1  USoI            DATA01
-#> 2     ExampleTeaStd  PreTea 1% SRM  USoI            DATA01
-#> 3     ExampleSample Example Sample  USoI            DATA01
-#> 4  ManualExampleTea     1% SRM tea  USoI            DATA01
-#> 5      ExampleBlank Sample Blank 1  ASoI      DATA01_MDL03
-#> 6     ExampleTeaStd  PreTea 1% SRM  ASoI            DATA01
-#> 7     ExampleSample Example Sample  ASoI            DATA01
-#> 8  ManualExampleTea     1% SRM tea  ASoI            DATA01
-#> 9      ExampleBlank Sample Blank 1  TSoI             MDL01
-#> 10    ExampleTeaStd  PreTea 1% SRM  TSoI 0.528716173072744
-#> 11    ExampleSample Example Sample  TSoI  3.87515734359415
-#> 12 ManualExampleTea     1% SRM tea  TSoI  0.48620210278511
+#>                sample_id            sample_name index             value
+#> 1           ExampleBlank         Sample Blank 1  USoI            DATA01
+#> 2          ExampleTeaStd          PreTea 1% SRM  USoI            DATA01
+#> 3          ExampleSample         Example Sample  USoI            DATA01
+#> 4  ExampleSampleDilution Example Diluted Sample  USoI            DATA01
+#> 5       ManualExampleTea             1% SRM tea  USoI            DATA01
+#> 6           ExampleBlank         Sample Blank 1  ASoI      DATA01_MDL03
+#> 7          ExampleTeaStd          PreTea 1% SRM  ASoI            DATA01
+#> 8          ExampleSample         Example Sample  ASoI            DATA01
+#> 9  ExampleSampleDilution Example Diluted Sample  ASoI            DATA01
+#> 10      ManualExampleTea             1% SRM tea  ASoI            DATA01
+#> 11          ExampleBlank         Sample Blank 1  TSoI             MDL01
+#> 12         ExampleTeaStd          PreTea 1% SRM  TSoI 0.528716173072744
+#> 13         ExampleSample         Example Sample  TSoI  3.87515734359415
+#> 14 ExampleSampleDilution Example Diluted Sample  TSoI  3.27041843512221
+#> 15      ManualExampleTea             1% SRM tea  TSoI  0.48620210278511
 ```
 
 Great, that all looks good, now we just need to combine all that code to
@@ -489,13 +500,14 @@ indices <- get_indices(example_processed_eems,
                        qaqc_dir = file.path(system.file("extdata", package = "eemanalyzeR")))
 
 indices$eem_index
-#> # A tibble: 4 × 5
-#>   sample_id        sample_name    USoI   ASoI         TSoI  
-#>   <chr>            <chr>          <chr>  <chr>        <chr> 
-#> 1 ExampleBlank     Sample Blank 1 DATA01 DATA01_MDL03 MDL01 
-#> 2 ExampleTeaStd    PreTea 1% SRM  DATA01 DATA01       0.5287
-#> 3 ExampleSample    Example Sample DATA01 DATA01       3.875 
-#> 4 ManualExampleTea 1% SRM tea     DATA01 DATA01       0.4862
+#> # A tibble: 5 × 5
+#>   sample_id             sample_name            USoI   ASoI         TSoI  
+#>   <chr>                 <chr>                  <chr>  <chr>        <chr> 
+#> 1 ExampleBlank          Sample Blank 1         DATA01 DATA01_MDL03 MDL01 
+#> 2 ExampleTeaStd         PreTea 1% SRM          DATA01 DATA01       0.5287
+#> 3 ExampleSample         Example Sample         DATA01 DATA01       3.875 
+#> 4 ExampleSampleDilution Example Diluted Sample DATA01 DATA01       3.27  
+#> 5 ManualExampleTea      1% SRM tea             DATA01 DATA01       0.4862
 ```
 
   
@@ -546,7 +558,7 @@ abslist <- example_processed_abs
 a254 <- get_absorbance(abslist, wl=erlandsson_index[[1]])
 a254
 #> [1] "0.00054853647738303" "0.163215306070913"   "0.0806502356009794" 
-#> [4] "0.300921250392953"
+#> [4] "0.751638323178422"   "0.300921250392953"
 ```
 
 Let’s use lapply to get the absorbance, add any flags, and format it
@@ -590,7 +602,7 @@ a220 <- get_absorbance(abslist, wl=220)
 a254 <- get_absorbance(abslist, wl=254)
 a220_a254 <- get_ratios(a220, a254)
 a220_a254
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
 ```
 
 Since we’re getting multiple different sets of ratios, let’s use
@@ -685,35 +697,42 @@ have any EEMs data we’ll just make it NA.
  list(abs_index = results,
        eem_index=NA)
 #> $abs_index
-#>           sample_id    sample_name     index              value
-#> 1      ExampleBlank Sample Blank 1      a254              MDL01
-#> 2     ExampleTeaStd  PreTea 1% SRM      a254  0.163215306070913
-#> 3     ExampleSample Example Sample      a254 0.0806502356009794
-#> 4  ManualExampleTea     1% SRM tea      a254  0.300921250392953
-#> 5      ExampleBlank Sample Blank 1      a420              MDL01
-#> 6     ExampleTeaStd  PreTea 1% SRM      a420 0.0097782541629343
-#> 7     ExampleSample Example Sample      a420  0.005703926210965
-#> 8  ManualExampleTea     1% SRM tea      a420 0.0174349110598922
-#> 9      ExampleBlank Sample Blank 1 a220_a254       DATA01_MDL01
-#> 10    ExampleTeaStd  PreTea 1% SRM a220_a254             DATA01
-#> 11    ExampleSample Example Sample a220_a254             DATA01
-#> 12 ManualExampleTea     1% SRM tea a220_a254             DATA01
-#> 13     ExampleBlank Sample Blank 1 a254_a364              MDL01
-#> 14    ExampleTeaStd  PreTea 1% SRM a254_a364   4.30029009047272
-#> 15    ExampleSample Example Sample a254_a364   5.03597089422996
-#> 16 ManualExampleTea     1% SRM tea a254_a364   4.47739151485424
-#> 17     ExampleBlank Sample Blank 1 a300_a400              MDL01
-#> 18    ExampleTeaStd  PreTea 1% SRM a300_a400   6.02242754070733
-#> 19    ExampleSample Example Sample a300_a400   5.46607410055233
-#> 20 ManualExampleTea     1% SRM tea a300_a400   6.50764672772594
-#> 21     ExampleBlank Sample Blank 1  S275_295              MDL01
-#> 22    ExampleTeaStd  PreTea 1% SRM  S275_295 0.0230618505221762
-#> 23    ExampleSample Example Sample  S275_295 0.0130236674635653
-#> 24 ManualExampleTea     1% SRM tea  S275_295 0.0230606966213098
-#> 25     ExampleBlank Sample Blank 1        SR              MDL01
-#> 26    ExampleTeaStd  PreTea 1% SRM        SR   1.03003744636482
-#> 27    ExampleSample Example Sample        SR  0.740240611049655
-#> 28 ManualExampleTea     1% SRM tea        SR   1.00357361747553
+#>                sample_id            sample_name     index              value
+#> 1           ExampleBlank         Sample Blank 1      a254              MDL01
+#> 2          ExampleTeaStd          PreTea 1% SRM      a254  0.163215306070913
+#> 3          ExampleSample         Example Sample      a254 0.0806502356009794
+#> 4  ExampleSampleDilution Example Diluted Sample      a254  0.751638323178422
+#> 5       ManualExampleTea             1% SRM tea      a254  0.300921250392953
+#> 6           ExampleBlank         Sample Blank 1      a420              MDL01
+#> 7          ExampleTeaStd          PreTea 1% SRM      a420 0.0097782541629343
+#> 8          ExampleSample         Example Sample      a420  0.005703926210965
+#> 9  ExampleSampleDilution Example Diluted Sample      a420 0.0409353864924869
+#> 10      ManualExampleTea             1% SRM tea      a420 0.0174349110598922
+#> 11          ExampleBlank         Sample Blank 1 a220_a254       DATA01_MDL01
+#> 12         ExampleTeaStd          PreTea 1% SRM a220_a254             DATA01
+#> 13         ExampleSample         Example Sample a220_a254             DATA01
+#> 14 ExampleSampleDilution Example Diluted Sample a220_a254             DATA01
+#> 15      ManualExampleTea             1% SRM tea a220_a254             DATA01
+#> 16          ExampleBlank         Sample Blank 1 a254_a364              MDL01
+#> 17         ExampleTeaStd          PreTea 1% SRM a254_a364   4.30029009047272
+#> 18         ExampleSample         Example Sample a254_a364   5.03597089422996
+#> 19 ExampleSampleDilution Example Diluted Sample a254_a364   5.91771903430352
+#> 20      ManualExampleTea             1% SRM tea a254_a364   4.47739151485424
+#> 21          ExampleBlank         Sample Blank 1 a300_a400              MDL01
+#> 22         ExampleTeaStd          PreTea 1% SRM a300_a400   6.02242754070733
+#> 23         ExampleSample         Example Sample a300_a400   5.46607410055233
+#> 24 ExampleSampleDilution Example Diluted Sample a300_a400   6.63879025192113
+#> 25      ManualExampleTea             1% SRM tea a300_a400   6.50764672772594
+#> 26          ExampleBlank         Sample Blank 1  S275_295              MDL01
+#> 27         ExampleTeaStd          PreTea 1% SRM  S275_295 0.0230618505221762
+#> 28         ExampleSample         Example Sample  S275_295 0.0130236674635653
+#> 29 ExampleSampleDilution Example Diluted Sample  S275_295 0.0142015320591703
+#> 30      ManualExampleTea             1% SRM tea  S275_295 0.0230606966213098
+#> 31          ExampleBlank         Sample Blank 1        SR              MDL01
+#> 32         ExampleTeaStd          PreTea 1% SRM        SR   1.03003744636482
+#> 33         ExampleSample         Example Sample        SR  0.740240611049655
+#> 34 ExampleSampleDilution Example Diluted Sample        SR  0.704816638749856
+#> 35      ManualExampleTea             1% SRM tea        SR   1.00357361747553
 #> 
 #> $eem_index
 #> [1] NA
@@ -818,13 +837,14 @@ indices <- get_indices(example_processed_eems, example_processed_abs, index_meth
                        qaqc_dir = file.path(system.file("extdata", package = "eemanalyzeR")), return="wide")
 
 indices$abs_index
-#> # A tibble: 4 × 9
+#> # A tibble: 5 × 9
 #>   sample_id sample_name a254  a420  a220_a254 a254_a364 a300_a400 S275_295 SR   
 #>   <chr>     <chr>       <chr> <chr> <chr>     <chr>     <chr>     <chr>    <chr>
 #> 1 ExampleB… Sample Bla… MDL01 MDL01 DATA01_M… MDL01     MDL01     MDL01    MDL01
 #> 2 ExampleT… PreTea 1% … 0.16… 0.00… DATA01    4.3       6.022     0.02306  1.03 
 #> 3 ExampleS… Example Sa… 0.08… 0.00… DATA01    5.036     5.466     0.01302  0.74…
-#> 4 ManualEx… 1% SRM tea  0.30… 0.01… DATA01    4.477     6.508     0.02306  1.004
+#> 4 ExampleS… Example Di… 0.75… 0.04… DATA01    5.918     6.639     0.0142   0.70…
+#> 5 ManualEx… 1% SRM tea  0.30… 0.01… DATA01    4.477     6.508     0.02306  1.004
 ```
 
 ## References

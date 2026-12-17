@@ -31,5 +31,5 @@ possible.
 metadata <- meta_read(system.file("extdata", package = "eemanalyzeR"))
 #> No Meta file specified, using:
 #> /home/runner/work/_temp/Library/eemanalyzeR/extdata/metadata_example.csv
-metadata <- eemanalyzeR:::meta_check(metadata)
+metadata <- eemanalyzeR::meta_check(metadata)
 ```

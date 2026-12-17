@@ -11,7 +11,7 @@ staRdom packages. Can incorporate sample metadata if provided."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,23 +105,23 @@ are calculated using <code><a href="https://rdrr.io/pkg/staRdom/man/abs_parms.ht
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># View fluorescence indices</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">indices</span><span class="op">$</span><span class="va">eem_index</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          sample_id    sample_name index             value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     ExampleBlank Sample Blank 1     b            DATA01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    ExampleTeaStd  PreTea 1% SRM     b            DATA01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    ExampleSample Example Sample     b            DATA01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ManualExampleTea     1% SRM tea     b            DATA01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     ExampleBlank Sample Blank 1     t             MDL01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    ExampleTeaStd  PreTea 1% SRM     t 0.589498543201252</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               sample_id            sample_name index  value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          ExampleBlank         Sample Blank 1     b DATA01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         ExampleTeaStd          PreTea 1% SRM     b DATA01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         ExampleSample         Example Sample     b DATA01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ExampleSampleDilution Example Diluted Sample     b DATA01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      ManualExampleTea             1% SRM tea     b DATA01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          ExampleBlank         Sample Blank 1     t  MDL01</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># View absorbance indices</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">indices</span><span class="op">$</span><span class="va">abs_index</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          sample_id    sample_name index            value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     ExampleBlank Sample Blank 1  a254            MDL01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    ExampleTeaStd  PreTea 1% SRM  a254 37.5817130707345</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    ExampleSample Example Sample  a254 18.5704030241273</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ManualExampleTea     1% SRM tea  a254 69.2896785319941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     ExampleBlank Sample Blank 1  a300            MDL01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    ExampleTeaStd  PreTea 1% SRM  a300 20.2099169663529</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               sample_id            sample_name index            value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          ExampleBlank         Sample Blank 1  a254            MDL01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         ExampleTeaStd          PreTea 1% SRM  a254 37.5817130707345</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         ExampleSample         Example Sample  a254 18.5704030241273</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ExampleSampleDilution Example Diluted Sample  a254 173.071119827368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      ManualExampleTea             1% SRM tea  a254 69.2896785319941</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          ExampleBlank         Sample Blank 1  a300            MDL01</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

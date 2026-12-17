@@ -9,7 +9,7 @@ wavelengths required to calculate that metric."><meta property="og:image" conten
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,28 +93,30 @@ may be inaccurate.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># checking absorbance data</span></span></span>
 <span class="r-in"><span><span class="co"># data exists</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_abs</span>, wl <span class="op">=</span> <span class="fl">400</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] NA NA NA NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] NA NA NA NA NA</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># data doesn't exist</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_abs</span>, wl <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA01" "DATA01" "DATA01" "DATA01"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># some data exists, still calculate</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_abs</span>, wl <span class="op">=</span> <span class="fl">100</span><span class="op">:</span><span class="fl">254</span>, all <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA02" "DATA02" "DATA02" "DATA02"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># checking fluorescence data</span></span></span>
 <span class="r-in"><span><span class="co"># data exists</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_eems</span>, ex <span class="op">=</span> <span class="fl">270</span><span class="op">:</span><span class="fl">280</span>, em <span class="op">=</span> <span class="fl">300</span><span class="op">:</span><span class="fl">320</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] NA NA NA NA NA NA NA NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] NA NA NA NA NA NA NA NA NA NA</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># data doesn't exist</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_eems</span>, ex <span class="op">=</span> <span class="fl">100</span><span class="op">:</span><span class="fl">150</span>, em <span class="op">=</span> <span class="fl">300</span><span class="op">:</span><span class="fl">320</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "DATA01" "DATA01"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># some data exists, still calculate</span></span></span>
 <span class="r-in"><span><span class="fu">flag_missing</span><span class="op">(</span><span class="va">example_eems</span>, ex <span class="op">=</span> <span class="fl">100</span><span class="op">:</span><span class="fl">350</span>, em <span class="op">=</span> <span class="fl">300</span><span class="op">:</span><span class="fl">320</span>, all <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "DATA02" "DATA02"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

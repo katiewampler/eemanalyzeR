@@ -103,6 +103,10 @@ repair_user_config(user_config_file = .user_config_path())
 ## Examples
 
 ``` r
-load_user_config()
-#> Valid user configuration read from ~/.local/share/eemanalyzeR/user-config.yaml
+temp_config_path <- file.path(tempdir(), "user-config.yaml")
+reset_user_config(temp_config_path)
+#> Created user configuration file: /tmp/RtmpaIitmg/user-config.yaml
+load_user_config(temp_config_path)
+#> Valid user configuration read from /tmp/RtmpaIitmg/user-config.yaml
+unlink(temp_config_path)
 ```

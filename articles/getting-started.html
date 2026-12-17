@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -146,10 +146,13 @@ of <code>eemanalyzeR</code> from GitHub by running</p>
 <p>Load the package</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/katiewampler/eemanalyzeR" class="external-link">eemanalyzeR</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; Registered S3 method overwritten by 'eemanalyzeR':</span></span>
-<span><span class="co">#&gt;   method       from</span></span>
-<span><span class="co">#&gt;   plot.eemlist eemR</span></span>
-<span><span class="co">#&gt; Valid user configuration read from ~/.local/share/eemanalyzeR/user-config.yaml</span></span></code></pre></div>
+<span><span class="co">## Registered S3 method overwritten by 'eemanalyzeR':</span></span>
+<span><span class="co">##   method       from</span></span>
+<span><span class="co">##   plot.eemlist eemR</span></span>
+<span><span class="co">## ----STARTUP WARNING----</span></span>
+<span><span class="co">## No User Configuration Found.</span></span>
+<span><span class="co">## eemanalyzeR will use the default configuration.</span></span>
+<span><span class="co">## Please create user configuration file using `reset_user_config`</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">
@@ -168,21 +171,22 @@ your exported files.</li>
 </ul>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span>  <span class="fu"><a href="../reference/run_eems.html">run_eems</a></span><span class="op">(</span>input_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, package <span class="op">=</span> <span class="st">"eemanalyzeR"</span><span class="op">)</span>,</span>
+<span>           output_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"eemanalyzeR-example"</span><span class="op">)</span>,</span>
 <span>           filename <span class="op">=</span> <span class="st">"eemanalyzeR-example"</span><span class="op">)</span></span></code></pre></div>
 <p>This function will export the processed data, indices calculations,
 and plots by default. We can look at the function outputs:</p>
-<pre><code><span><span class="co">#&gt; ~/</span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">B1S1ExampleBlankSEM.png</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">B1S2ExampleTeaStdSEM.png</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">B1S3ExampleSampleSEM.png</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">ManualExampleTeaWaterfallPlotSample.png</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">absorbance_plot_eemanalyzeR-example.png</span></span></span>
-<span><span class="co">#&gt; ├── <span style="color: #BB00BB; font-weight: bold;">summary_plots_eemanalyzeR-example.png</span></span></span>
-<span><span class="co">#&gt; ├── absindices_eemanalyzeR-example.csv</span></span>
-<span><span class="co">#&gt; ├── fluorindices_eemanalyzeR-example.csv</span></span>
-<span><span class="co">#&gt; ├── metadata_eemanalyzeR-example.csv</span></span>
-<span><span class="co">#&gt; ├── processed_data_eemanalyzeR-example.rds</span></span>
-<span><span class="co">#&gt; └── readme_eemanalyzeR-example.txt</span></span></code></pre>
+<pre><code><span><span class="co">## ~/</span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">B1S1ExampleBlankSEM.png</span></span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">B1S2ExampleTeaStdSEM.png</span></span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">B1S3ExampleSampleSEM.png</span></span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">ManualExampleTeaWaterfallPlotSample.png</span></span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">absorbance_plot_eemanalyzeR-example.png</span></span></span>
+<span><span class="co">## ├── <span style="color: #BB00BB; font-weight: bold;">summary_plots_eemanalyzeR-example.png</span></span></span>
+<span><span class="co">## ├── absindices_eemanalyzeR-example.csv</span></span>
+<span><span class="co">## ├── fluorindices_eemanalyzeR-example.csv</span></span>
+<span><span class="co">## ├── metadata_eemanalyzeR-example.csv</span></span>
+<span><span class="co">## ├── processed_data_eemanalyzeR-example.rds</span></span>
+<span><span class="co">## └── readme_eemanalyzeR-example.txt</span></span></code></pre>
 <div class="section level3">
 <h3 id="the-outputs">The Outputs<a class="anchor" aria-label="anchor" href="#the-outputs"></a>
 </h3>
@@ -211,55 +215,55 @@ example dataset.</div>
 <li>
 <p><strong>*_indices_filename.csv</strong>:The absorbance and
 fluorescence indices</p>
-<pre><code><span><span class="co">#&gt;                           sample_name        meta_name          pB          pT</span></span>
-<span><span class="co">#&gt; 1                 B1S1ExampleBlankSEM     ExampleBlank       MDL01       MDL01</span></span>
-<span><span class="co">#&gt; 2                B1S2ExampleTeaStdSEM    ExampleTeaStd      0.5991      0.6624</span></span>
-<span><span class="co">#&gt; 3                B1S3ExampleSampleSEM    ExampleSample     0.08022      0.0836</span></span>
-<span><span class="co">#&gt; 4 ManualExampleTeaWaterfallPlotSample ManualExampleTea 1.338_STD01 1.601_STD01</span></span>
-<span><span class="co">#&gt;              pA           pM           pC            pD     pE           pN</span></span>
-<span><span class="co">#&gt; 1  DATA02_MDL01        MDL01        MDL01         MDL01 DATA01        MDL01</span></span>
-<span><span class="co">#&gt; 2 0.2806_DATA02       0.1747       0.1453       0.01998 DATA01       0.2777</span></span>
-<span><span class="co">#&gt; 3 0.3403_DATA02       0.1875       0.1969       0.09784 DATA01       0.0901</span></span>
-<span><span class="co">#&gt; 4 0.7214_DATA02 0.3419_STD01 0.2801_STD01 0.03727_STD01 DATA01 0.6365_STD01</span></span>
-<span><span class="co">#&gt;             rAT           rCA    rCM    rCT pB_DOCnorm pT_DOCnorm    pA_DOCnorm</span></span>
-<span><span class="co">#&gt; 1 DATA01_DATA02 DATA01_DATA02 DATA01 DATA01      DOC01      DOC01  DOC01_DATA02</span></span>
-<span><span class="co">#&gt; 2 0.4236_DATA02  0.518_DATA02 0.8321 0.2194      DOC01      DOC01  DOC01_DATA02</span></span>
-<span><span class="co">#&gt; 3  4.071_DATA02 0.5786_DATA02   1.05  2.356    0.04135    0.04309 0.1754_DATA02</span></span>
-<span><span class="co">#&gt; 4 0.4506_DATA02 0.3883_DATA02 0.8192  0.175      DOC01      DOC01  DOC01_DATA02</span></span>
-<span><span class="co">#&gt;   pM_DOCnorm pC_DOCnorm pD_DOCnorm pE_DOCnorm pN_DOCnorm    FI    HIX HIX_ohno</span></span>
-<span><span class="co">#&gt; 1      DOC01      DOC01      DOC01     DATA01      DOC01 MDL01 DATA01   DATA01</span></span>
-<span><span class="co">#&gt; 2      DOC01      DOC01      DOC01     DATA01      DOC01 1.481 DATA01   DATA01</span></span>
-<span><span class="co">#&gt; 3    0.09663     0.1015    0.05043     DATA01    0.04645 1.435 DATA01   DATA01</span></span>
-<span><span class="co">#&gt; 4      DOC01      DOC01      DOC01     DATA01      DOC01 1.574 DATA01   DATA01</span></span>
-<span><span class="co">#&gt;    fresh    BIX</span></span>
-<span><span class="co">#&gt; 1  MDL01  MDL01</span></span>
-<span><span class="co">#&gt; 2 0.6044 0.6105</span></span>
-<span><span class="co">#&gt; 3 0.5385 0.5466</span></span>
-<span><span class="co">#&gt; 4 0.6591 0.6662</span></span></code></pre>
+<pre><code><span><span class="co">##          sample_id    sample_name          pB          pT            pA</span></span>
+<span><span class="co">## 1     ExampleBlank Sample Blank 1       MDL01       MDL01  DATA02_MDL01</span></span>
+<span><span class="co">## 2    ExampleTeaStd  PreTea 1% SRM      0.5991      0.6624 0.2806_DATA02</span></span>
+<span><span class="co">## 3    ExampleSample Example Sample     0.08022      0.0836 0.3403_DATA02</span></span>
+<span><span class="co">## 4 ManualExampleTea     1% SRM tea 1.338_STD01 1.601_STD01 0.7214_DATA02</span></span>
+<span><span class="co">##             pM           pC            pD     pE           pN           rAT</span></span>
+<span><span class="co">## 1        MDL01        MDL01         MDL01 DATA01        MDL01 DATA01_DATA02</span></span>
+<span><span class="co">## 2       0.1747       0.1453       0.01998 DATA01       0.2777 0.4236_DATA02</span></span>
+<span><span class="co">## 3       0.1875       0.1969       0.09784 DATA01       0.0901  4.071_DATA02</span></span>
+<span><span class="co">## 4 0.3419_STD01 0.2801_STD01 0.03727_STD01 DATA01 0.6365_STD01 0.4506_DATA02</span></span>
+<span><span class="co">##             rCA    rCM    rCT pB_DOCnorm pT_DOCnorm    pA_DOCnorm pM_DOCnorm</span></span>
+<span><span class="co">## 1 DATA01_DATA02 DATA01 DATA01      DOC01      DOC01  DOC01_DATA02      DOC01</span></span>
+<span><span class="co">## 2  0.518_DATA02 0.8321 0.2194      DOC01      DOC01  DOC01_DATA02      DOC01</span></span>
+<span><span class="co">## 3 0.5786_DATA02   1.05  2.356    0.04135    0.04309 0.1754_DATA02    0.09663</span></span>
+<span><span class="co">## 4 0.3883_DATA02 0.8192  0.175      DOC01      DOC01  DOC01_DATA02      DOC01</span></span>
+<span><span class="co">##   pC_DOCnorm pD_DOCnorm pE_DOCnorm pN_DOCnorm    FI    HIX HIX_ohno  fresh</span></span>
+<span><span class="co">## 1      DOC01      DOC01     DATA01      DOC01 MDL01 DATA01   DATA01  MDL01</span></span>
+<span><span class="co">## 2      DOC01      DOC01     DATA01      DOC01 1.481 DATA01   DATA01 0.6044</span></span>
+<span><span class="co">## 3     0.1015    0.05043     DATA01    0.04645 1.435 DATA01   DATA01 0.5385</span></span>
+<span><span class="co">## 4      DOC01      DOC01     DATA01      DOC01 1.574 DATA01   DATA01 0.6591</span></span>
+<span><span class="co">##      BIX</span></span>
+<span><span class="co">## 1  MDL01</span></span>
+<span><span class="co">## 2 0.6105</span></span>
+<span><span class="co">## 3 0.5466</span></span>
+<span><span class="co">## 4 0.6662</span></span></code></pre>
 </li>
 <li>
 <p><strong>readme_filename.txt:</strong> A text file detailing the
 processing steps and any warnings that occurred during data
 processing</p>
-<pre><code><span><span class="co">#&gt; [1] "2026-04-15 15:34"                                                                                                                                                </span></span>
-<span><span class="co">#&gt; [2] "Data processed using eemanalyzeR 1.1.0 package in R."                                                                                                            </span></span>
-<span><span class="co">#&gt; [3] "For details on processing steps, indices, and QA/QC flags see the package website: https://katiewampler.github.io/eemanalyzeR/articles/output-documentation.html"</span></span>
-<span><span class="co">#&gt; [4] "______________________________"                                                                                                                                  </span></span>
-<span><span class="co">#&gt; [5] ""                                                                                                                                                                </span></span>
-<span><span class="co">#&gt; [6] "2026-04-15 15:34:50: blanks were subtracted from data via 'subtract_blank' function"</span></span></code></pre>
+<pre><code><span><span class="co">## [1] "2026-12-16 16:03"                                                                                                                                                </span></span>
+<span><span class="co">## [2] "Data processed using eemanalyzeR 1.4.2.9000 package in R."                                                                                                       </span></span>
+<span><span class="co">## [3] "For details on processing steps, indices, and QA/QC flags see the package website: https://katiewampler.github.io/eemanalyzeR/articles/output-documentation.html"</span></span>
+<span><span class="co">## [4] "______________________________"                                                                                                                                  </span></span>
+<span><span class="co">## [5] ""                                                                                                                                                                </span></span>
+<span><span class="co">## [6] "2026-12-16 16:03:50: blanks were subtracted from data via 'subtract_blank' function"</span></span></code></pre>
 </li>
 <li>
 <p><strong>processed_data_filename.rds:</strong> An R readable
 object containing all of the exported data. Read in using
 <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS()</a></code> function.</p>
-<pre><code><span><span class="co">#&gt; <span style="color: #555555;">&lt;list&gt;</span></span></span>
-<span><span class="co">#&gt; ├─eemlist: <span style="color: #555555;">S3&lt;eemlist&gt;</span>...</span></span>
-<span><span class="co">#&gt; ├─abslist: <span style="color: #555555;">S3&lt;abslist&gt;</span>...</span></span>
-<span><span class="co">#&gt; ├─readme: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
-<span><span class="co">#&gt; ├─metadata: <span style="color: #555555;">S3&lt;data.frame&gt;</span>...</span></span>
-<span><span class="co">#&gt; ├─indices: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
-<span><span class="co">#&gt; ├─eem_plot: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
-<span><span class="co">#&gt; └─abs_plot: <span style="color: #555555;">S3&lt;ggplot2::ggplot/ggplot/ggplot2::gg/S7_object/gg&gt;</span></span></span></code></pre>
+<pre><code><span><span class="co">## <span style="color: #555555;">&lt;list&gt;</span></span></span>
+<span><span class="co">## ├─eemlist: <span style="color: #555555;">S3&lt;eemlist&gt;</span>...</span></span>
+<span><span class="co">## ├─abslist: <span style="color: #555555;">S3&lt;abslist&gt;</span>...</span></span>
+<span><span class="co">## ├─readme: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
+<span><span class="co">## ├─metadata: <span style="color: #555555;">S3&lt;data.frame&gt;</span>...</span></span>
+<span><span class="co">## ├─indices: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
+<span><span class="co">## ├─eem_plot: <span style="color: #555555;">&lt;list&gt;</span>...</span></span>
+<span><span class="co">## └─abs_plot: <span style="color: #555555;">S3&lt;ggplot2::ggplot/ggplot/ggplot2::gg/S7_object/gg&gt;</span></span></span></code></pre>
 </li>
 </ul>
 <hr>

@@ -79,7 +79,7 @@ check_eem_mdl(example_processed_eems[[1]], eem_mdl,
 # EEM list
 check_eem_mdl(example_processed_eems, eem_mdl,
               ex = 270:280, em = 300:320)
-#> [1] "MDL01" NA      NA      NA     
+#> [1] "MDL01" NA      NA      NA      NA     
 
 # Single absorbance sample
 check_abs_mdl(example_processed_abs[[2]], abs_mdl, wl = 254)
@@ -87,5 +87,5 @@ check_abs_mdl(example_processed_abs[[2]], abs_mdl, wl = 254)
 
 # Absorbance list
 check_abs_mdl(example_processed_abs, abs_mdl, wl = 254)
-#> [1] "MDL01" NA      NA      NA     
+#> [1] "MDL01" NA      NA      NA      NA     
 ```

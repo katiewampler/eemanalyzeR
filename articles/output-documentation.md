@@ -28,41 +28,41 @@ functions contains the following files:
 
 - **\*\_indices_filename.csv**:The absorbance and fluorescence indices
 
-      #>                           sample_name        meta_name          pB          pT
-      #> 1                 B1S1ExampleBlankSEM     ExampleBlank       MDL01       MDL01
-      #> 2                B1S2ExampleTeaStdSEM    ExampleTeaStd      0.5991      0.6624
-      #> 3                B1S3ExampleSampleSEM    ExampleSample     0.08022      0.0836
-      #> 4 ManualExampleTeaWaterfallPlotSample ManualExampleTea 1.338_STD01 1.601_STD01
-      #>              pA           pM           pC            pD     pE           pN
-      #> 1  DATA02_MDL01        MDL01        MDL01         MDL01 DATA01        MDL01
-      #> 2 0.2806_DATA02       0.1747       0.1453       0.01998 DATA01       0.2777
-      #> 3 0.3403_DATA02       0.1875       0.1969       0.09784 DATA01       0.0901
-      #> 4 0.7214_DATA02 0.3419_STD01 0.2801_STD01 0.03727_STD01 DATA01 0.6365_STD01
-      #>             rAT           rCA    rCM    rCT pB_DOCnorm pT_DOCnorm    pA_DOCnorm
-      #> 1 DATA01_DATA02 DATA01_DATA02 DATA01 DATA01      DOC01      DOC01  DOC01_DATA02
-      #> 2 0.4236_DATA02  0.518_DATA02 0.8321 0.2194      DOC01      DOC01  DOC01_DATA02
-      #> 3  4.071_DATA02 0.5786_DATA02   1.05  2.356    0.04135    0.04309 0.1754_DATA02
-      #> 4 0.4506_DATA02 0.3883_DATA02 0.8192  0.175      DOC01      DOC01  DOC01_DATA02
-      #>   pM_DOCnorm pC_DOCnorm pD_DOCnorm pE_DOCnorm pN_DOCnorm    FI    HIX HIX_ohno
-      #> 1      DOC01      DOC01      DOC01     DATA01      DOC01 MDL01 DATA01   DATA01
-      #> 2      DOC01      DOC01      DOC01     DATA01      DOC01 1.481 DATA01   DATA01
-      #> 3    0.09663     0.1015    0.05043     DATA01    0.04645 1.435 DATA01   DATA01
-      #> 4      DOC01      DOC01      DOC01     DATA01      DOC01 1.574 DATA01   DATA01
-      #>    fresh    BIX
-      #> 1  MDL01  MDL01
-      #> 2 0.6044 0.6105
-      #> 3 0.5385 0.5466
-      #> 4 0.6591 0.6662
+      #>          sample_id    sample_name          pB          pT            pA
+      #> 1     ExampleBlank Sample Blank 1       MDL01       MDL01  DATA02_MDL01
+      #> 2    ExampleTeaStd  PreTea 1% SRM      0.5991      0.6624 0.2806_DATA02
+      #> 3    ExampleSample Example Sample     0.08022      0.0836 0.3403_DATA02
+      #> 4 ManualExampleTea     1% SRM tea 1.338_STD01 1.601_STD01 0.7214_DATA02
+      #>             pM           pC            pD     pE           pN           rAT
+      #> 1        MDL01        MDL01         MDL01 DATA01        MDL01 DATA01_DATA02
+      #> 2       0.1747       0.1453       0.01998 DATA01       0.2777 0.4236_DATA02
+      #> 3       0.1875       0.1969       0.09784 DATA01       0.0901  4.071_DATA02
+      #> 4 0.3419_STD01 0.2801_STD01 0.03727_STD01 DATA01 0.6365_STD01 0.4506_DATA02
+      #>             rCA    rCM    rCT pB_DOCnorm pT_DOCnorm    pA_DOCnorm pM_DOCnorm
+      #> 1 DATA01_DATA02 DATA01 DATA01      DOC01      DOC01  DOC01_DATA02      DOC01
+      #> 2  0.518_DATA02 0.8321 0.2194      DOC01      DOC01  DOC01_DATA02      DOC01
+      #> 3 0.5786_DATA02   1.05  2.356    0.04135    0.04309 0.1754_DATA02    0.09663
+      #> 4 0.3883_DATA02 0.8192  0.175      DOC01      DOC01  DOC01_DATA02      DOC01
+      #>   pC_DOCnorm pD_DOCnorm pE_DOCnorm pN_DOCnorm    FI    HIX HIX_ohno  fresh
+      #> 1      DOC01      DOC01     DATA01      DOC01 MDL01 DATA01   DATA01  MDL01
+      #> 2      DOC01      DOC01     DATA01      DOC01 1.481 DATA01   DATA01 0.6044
+      #> 3     0.1015    0.05043     DATA01    0.04645 1.435 DATA01   DATA01 0.5385
+      #> 4      DOC01      DOC01     DATA01      DOC01 1.574 DATA01   DATA01 0.6591
+      #>      BIX
+      #> 1  MDL01
+      #> 2 0.6105
+      #> 3 0.5466
+      #> 4 0.6662
 
 - **readme_filename.txt:** A text file detailing the processing steps
   and any warnings that occurred during data processing
 
-      #> [1] "2026-04-15 15:34"                                                                                                                                                
-      #> [2] "Data processed using eemanalyzeR 1.1.0 package in R."                                                                                                            
+      #> [1] "2026-12-16 16:03"                                                                                                                                                
+      #> [2] "Data processed using eemanalyzeR 1.4.2.9000 package in R."                                                                                                       
       #> [3] "For details on processing steps, indices, and QA/QC flags see the package website: https://katiewampler.github.io/eemanalyzeR/articles/output-documentation.html"
       #> [4] "______________________________"                                                                                                                                  
       #> [5] ""                                                                                                                                                                
-      #> [6] "2026-04-15 15:34:50: blanks were subtracted from data via 'subtract_blank' function"
+      #> [6] "2026-12-16 16:03:50: blanks were subtracted from data via 'subtract_blank' function"
 
 - **processed_data_filename.rds:** An R readable object containing all
   of the exported data. Read in using
@@ -71,7 +71,10 @@ functions contains the following files:
       #> Registered S3 method overwritten by 'eemanalyzeR':
       #>   method       from
       #>   plot.eemlist eemR
-      #> Valid user configuration read from ~/.local/share/eemanalyzeR/user-config.yaml
+      #> ----STARTUP WARNING----
+      #> No User Configuration Found.
+      #> eemanalyzeR will use the default configuration.
+      #> Please create user configuration file using `reset_user_config`
       #> <list>
       #> ├─eemlist: S3<eemlist>...
       #> ├─abslist: S3<abslist>...
@@ -282,7 +285,7 @@ For more details on interpretation and sources see the vignette
 
 Hansen, A. M., Fleck, J., Kraus, T. E. C., Downing, B. D., von
 Dessonneck, T., & Bergamaschi, B. (2018). *Procedures for using the
-Horiba Scientific Aqualog® fluorometer to measure absorbance and
+Horiba Scientific Aqualog fluorometer to measure absorbance and
 fluorescence from dissolved organic matter* (USGS Numbered Series No.
 2018-1096). U.S. Geological Survey.
 <https://doi.org/10.3133/ofr20181096>

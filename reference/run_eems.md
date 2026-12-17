@@ -13,7 +13,7 @@ from start to finish.
 ``` r
 run_eems(
   input_dir,
-  output_dir = NA,
+  output_dir,
   filename = NA,
   interactive = TRUE,
   blanklist = NULL,
@@ -127,7 +127,9 @@ functions.
 ## Examples
 
 ``` r
-run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"), interactive = FALSE)
+run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"),
+         output_dir = withr::local_tempdir(),
+         interactive = FALSE)
 #> Loading samples...
 #> No Meta file specified, using:
 #> /home/runner/work/_temp/Library/eemanalyzeR/extdata/metadata_example.csv
@@ -138,5 +140,5 @@ run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"), interactiv
 #> Warning: Fluorescence long-term standards is missing and will not be used for checks
 #> Warning: Absorbance long-term standards is missing and will not be used for checks
 #> Calculated absorbance and fluorescence indices.
-#> Data successfully exported to: /tmp/Rtmp6v8l5G/eemanalyzeR-output
+#> Data successfully exported to: /tmp/RtmpaIitmg/file1d2f49120cae
 ```

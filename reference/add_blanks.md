@@ -7,7 +7,7 @@ of the blanks, and then, if approved, the blanks will be added to the
 ## Usage
 
 ``` r
-add_blanks(eemlist, blanklist)
+add_blanks(eemlist, blanklist = subset_type(eemlist, "iblank"))
 ```
 
 ## Arguments

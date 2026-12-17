@@ -116,4 +116,6 @@ check_std(
 #> 58 ManualExampleTea  abs S350_400  <NA>
 #> 59    ExampleTeaStd  abs       SR  <NA>
 #> 60 ManualExampleTea  abs       SR  <NA>
+#> 67    ExampleTeaStd  abs    UV254  <NA>
+#> 68 ManualExampleTea  abs    UV254 STD01
 ```

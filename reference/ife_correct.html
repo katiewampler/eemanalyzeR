@@ -15,7 +15,7 @@ an error."><meta property="og:image" content="https://katiewampler.github.io/eem
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,8 +103,9 @@ samples, so <strong>metadata must be added</strong> beforehand using
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">eemlist</span> <span class="op">&lt;-</span> <span class="fu"><a href="add_metadata.html">add_metadata</a></span><span class="op">(</span><span class="va">metadata</span>, <span class="va">example_eems</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">eemlist</span> <span class="op">&lt;-</span> <span class="fu"><a href="add_blanks.html">add_blanks</a></span><span class="op">(</span><span class="va">eemlist</span>, <span class="fu"><a href="subset_type.html">subset_type</a></span><span class="op">(</span><span class="va">eemlist</span>, <span class="st">"iblank"</span><span class="op">)</span><span class="op">)</span> <span class="co">#removes blanks so eems match abs</span></span></span>
 <span class="r-in"><span><span class="va">abslist</span> <span class="op">&lt;-</span> <span class="fu"><a href="add_metadata.html">add_metadata</a></span><span class="op">(</span><span class="va">metadata</span>, <span class="va">example_abs</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">correct_eem</span> <span class="op">&lt;-</span> <span class="fu">ife_correct</span><span class="op">(</span><span class="va">eemlist</span>, <span class="va">abslist</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">ife_corrected_eem</span> <span class="op">&lt;-</span> <span class="fu">ife_correct</span><span class="op">(</span><span class="va">eemlist</span>, <span class="va">abslist</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

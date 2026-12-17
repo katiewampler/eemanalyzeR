@@ -11,13 +11,13 @@ export_data(
   eemlist,
   abslist,
   filename,
+  output_dir,
   meta = NULL,
   indices = NULL,
   eem_plot = NULL,
   abs_plot = NULL,
   spectra_to_csv = FALSE,
-  sum_plot = TRUE,
-  output_dir = NA
+  sum_plot = TRUE
 )
 ```
 
@@ -34,6 +34,10 @@ export_data(
 - filename:
 
   A character string, used for file names.
+
+- output_dir:
+
+  Path to save the data. Required.
 
 - meta:
 
@@ -68,11 +72,6 @@ export_data(
   Logical. If `TRUE`, individual plots are exported as a single large
   figure along with the individual plots.
 
-- output_dir:
-
-  Path to save the data. Defaults to a temporary directory if not
-  specified.
-
 ## Value
 
 A list of the processed data which is also saved to the output directory
@@ -106,9 +105,10 @@ data <- export_data(
   eemlist = example_processed_eems,
   abslist = example_processed_abs,
   filename = "eemanalyzeR_example",
+  output_dir = withr::local_tempdir(),
   eem_plot = eem_plots,
   abs_plot = abs_plot,
   meta = metadata
 )
-#> Data successfully exported to: /tmp/Rtmp6v8l5G/eemanalyzeR_example
+#> Data successfully exported to: /tmp/RtmpaIitmg/file1d2f4b81846a
 ```

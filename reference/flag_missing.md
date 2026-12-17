@@ -52,26 +52,28 @@ A vector containing text flags and `NA` values. Possible values:
 # checking absorbance data
 # data exists
 flag_missing(example_abs, wl = 400)
-#> [1] NA NA NA NA
+#> [1] NA NA NA NA NA
 
 # data doesn't exist
 flag_missing(example_abs, wl = 100)
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01"
+#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
 
 # some data exists, still calculate
 flag_missing(example_abs, wl = 100:254, all = FALSE)
-#> [1] "DATA02" "DATA02" "DATA02" "DATA02"
+#> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"
 
 # checking fluorescence data
 # data exists
 flag_missing(example_eems, ex = 270:280, em = 300:320)
-#> [1] NA NA NA NA NA NA NA NA
+#>  [1] NA NA NA NA NA NA NA NA NA NA
 
 # data doesn't exist
 flag_missing(example_eems, ex = 100:150, em = 300:320)
-#> [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
+#>  [1] "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01" "DATA01"
+#>  [9] "DATA01" "DATA01"
 
 # some data exists, still calculate
 flag_missing(example_eems, ex = 100:350, em = 300:320, all = FALSE)
-#> [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"
+#>  [1] "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02" "DATA02"
+#>  [9] "DATA02" "DATA02"
 ```

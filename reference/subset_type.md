@@ -61,11 +61,12 @@ blk <- subset_type(eem, c("iblank", "sblank"))
 get_sample_info(blk, "sample")
 #> [1] "B1S1ExampleBlankBEM"                "B1S1ExampleBlankSEM"               
 #> [3] "B1S2ExampleTeaStdBEM"               "B1S3ExampleSampleBEM"              
-#> [5] "ManualExampleTeaWaterfallPlotBlank"
+#> [5] "B1S4ExampleSampleDilutionBEM"       "ManualExampleTeaWaterfallPlotBlank"
 
 # Get non-instrument blanks
 nonblk <- subset_type(eem, "iblank", negate = TRUE)
 get_sample_info(nonblk, "sample")
 #> [1] "B1S1ExampleBlankSEM"                 "B1S2ExampleTeaStdSEM"               
-#> [3] "B1S3ExampleSampleSEM"                "ManualExampleTeaWaterfallPlotSample"
+#> [3] "B1S3ExampleSampleSEM"                "B1S4ExampleSampleDilutionSEM"       
+#> [5] "ManualExampleTeaWaterfallPlotSample"
 ```

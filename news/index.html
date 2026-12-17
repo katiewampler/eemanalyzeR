@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,17 @@
       <small>Source: <a href="https://github.com/katiewampler/eemanalyzeR/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.3" id="eemanalyzer-143">eemanalyzeR 1.4.3<a class="anchor" aria-label="anchor" href="#eemanalyzer-143"></a></h2>
+<p>(2026-12-17)</p>
+<ul><li><p>Addressing various CRAN concerns that don’t impact user functionality (<a href="https://github.com/katiewampler/eemanalyzeR/issues/34" class="external-link">#34</a>, <a href="https://github.com/katiewampler/eemanalyzeR/issues/33" class="external-link">#33</a>, <a href="https://github.com/katiewampler/eemanalyzeR/issues/32" class="external-link">#32</a>)</p></li>
+<li><p>Removed the default output filepath for <code>run_eems</code> and <code>export_eems</code> to satisfy CRAN requirements (<a href="https://github.com/katiewampler/eemanalyzeR/issues/35" class="external-link">#35</a>). This now must be specified to output the data.</p></li>
+<li>
+<p>Upon package install/loading, the configuration file will no longer be created by default to satisfy CRAN requirements (<a href="https://github.com/katiewampler/eemanalyzeR/issues/35" class="external-link">#35</a>)</p>
+<ul><li>In order to create a custom configuration file you must now use the <code>reset_user_config</code> function to create this file in <code>AppData/Local/eemanalyzeR/eemanalyzeR</code>. Otherwise the defaults for the package will be used. You can still modify configurations per session or per call of <code>run_eems</code>.</li>
+</ul></li>
+<li><p>Added UV 254 to the default indices calculated from the eemanalyzeR method (<a href="https://github.com/katiewampler/eemanalyzeR/issues/36" class="external-link">#36</a>).</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.2" id="eemanalyzer-142">eemanalyzeR 1.4.2<a class="anchor" aria-label="anchor" href="#eemanalyzer-142"></a></h2>
 <p>(2026-10-21)</p>

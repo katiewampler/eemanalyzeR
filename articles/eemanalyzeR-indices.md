@@ -25,6 +25,7 @@ to other environments or sample types ([Gabor et al.
 
 | Index Name | Index Abbreviation | Interpretation |
 |:---|:---|:---|
+| UV 254 | UV254 | proxy for DOC concentrations |
 | SUVA 254 | SUVA254 | proxy for aromaticity |
 | SUVA 280 | SUVA280 | proxy for aromaticity |
 | SVA 412 | SVA412 | proxy for aromaticity |
@@ -33,6 +34,21 @@ to other environments or sample types ([Gabor et al.
 | Spectral Slope Ratio | SR | related to molecular weight |
 | E₂/E₃ | E2_E3 | related to molecular weight and aromaticity |
 | E₄/E₆ | E4_E6 | related to humic-like organic matter |
+
+### UV 254 (UV254)
+
+**Calculation:** The absorbance at 254 nm (uncorrected for DOC
+concentrations).
+
+**Interpretation:** UV254 can be used as a proxy for dissolved organic
+carbon concentrations ([Edzwald et al.
+1985](https://doi.org/10.1002/j.1551-8833.1985.tb05521.x)), particularly
+in drinking water treatment applications. It can also be used to
+estimate DOC removal during water treatment ([Lancine et al.
+2011](https://doi.org/10.1111/j.1747-6593.2011.00253.x)).
+
+**Source(s):** [Edzwald et al.
+1985](https://doi.org/10.1002/j.1551-8833.1985.tb05521.x)
 
   
 
@@ -449,8 +465,13 @@ Chemistry, 51(4), 325-346.
 
 Cory, R. M., & McKnight, D. M. (2005). Fluorescence Spectroscopy Reveals
 Ubiquitous Presence of Oxidized and Reduced Quinones in Dissolved
-Organic Matter. Environmental Science & Technology, 39(21), 8142–8149.
+Organic Matter. Environmental Science & Technology, 39(21), 8142-8149.
 <https://doi.org/10.1021/es0506962>
+
+Edzwald, J. K., Becker, W. C., & Wattier, K. L. (1985). Surrogate
+Parameters for Monitoring Organic Matter and THM Precursors. Journal
+AWWA, *77*(4), 122–132.
+<https://doi.org/10.1002/j.1551-8833.1985.tb05521.x>
 
 Gabor, R. S., Baker, A., McKnight, D. M., & Miller, M. P. (2014).
 Fluorescence Indices and Their Interpretation. In Aquatic Organic Matter
@@ -474,6 +495,12 @@ Parlanti, E. (2009). Properties of fluorescent dissolved organic matter
 in the Gironde Estuary. Organic Geochemistry, 40(6), 706-719.
 <https://doi.org/10.1016/j.orggeochem.2009.03.002>
 
+Lanciné, G. D., Bamory, K., Raymond, L., Issiaka, S., & Jean, B. (2011).
+Evaluating fluorescence and ultraviolet photometry to assess dissolved
+organic matter removal during coagulation–flocculation. Water and
+Environment Journal, *25*(4), 540–546.
+<https://doi.org/10.1111/j.1747-6593.2011.00253.x>
+
 McKnight, D. M., Boyer, E. W., Westerhoff, P. K., Doran, P. T., Kulbe,
 T., & Andersen, D. T. (2001). Spectrofluorometric characterization of
 dissolved organic matter for indication of precursor organic material
@@ -492,7 +519,7 @@ Acta, 337(2), 133-149. <https://doi.org/10.1016/S0003-2670(96)00412-6>
 Rostad, C. E., Martin, B. S., Barber, L. B., Leenheer, J. A., & Daniel,
 S. R. (2000). Effect of a Constructed Wetland on Disinfection
 Byproducts:  Removal Processes and Production of Precursors.
-Environmental Science & Technology, 34(13), 2703–2710.
+Environmental Science & Technology, 34(13), 2703-2710.
 <https://doi.org/10.1021/es9900407>
 
 Serène, L., Mazzilli, N., Batiot-Guilhe, C., Emblanch, C., Gillon, M.,

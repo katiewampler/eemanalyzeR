@@ -9,7 +9,7 @@ component from an eem or abs object."><meta property="og:image" content="https:/
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,19 +83,22 @@ returned as-is, preserving its class and structure.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get sample names</span></span></span>
 <span class="r-in"><span><span class="fu">get_sample_info</span><span class="op">(</span><span class="va">example_eems</span>, <span class="st">"sample"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "B1S1ExampleBlankBEM"                 "B1S1ExampleBlankSEM"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S2ExampleTeaStdBEM"                "B1S2ExampleTeaStdSEM"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "B1S3ExampleSampleBEM"                "B1S3ExampleSampleSEM"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [7] "ManualExampleTeaWaterfallPlotBlank"  "ManualExampleTeaWaterfallPlotSample"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "B1S1ExampleBlankBEM"                 "B1S1ExampleBlankSEM"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "B1S2ExampleTeaStdBEM"                "B1S2ExampleTeaStdSEM"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "B1S3ExampleSampleBEM"                "B1S3ExampleSampleSEM"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "B1S4ExampleSampleDilutionBEM"        "B1S4ExampleSampleDilutionSEM"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "ManualExampleTeaWaterfallPlotBlank"  "ManualExampleTeaWaterfallPlotSample"</span>
 <span class="r-in"><span><span class="fu">get_sample_info</span><span class="op">(</span><span class="va">example_abs</span>, <span class="st">"sample"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "B1S1ExampleBlankABS"              "B1S2ExampleTeaStdABS"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S3ExampleSampleABS"             "ManualExampleTeaAbsSpectraGraphs"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "B1S3ExampleSampleABS"             "B1S4ExampleSampleDilutionABS"    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "ManualExampleTeaAbsSpectraGraphs"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get analysis dates (metadata required)</span></span></span>
 <span class="r-in"><span><span class="va">eemlist</span> <span class="op">&lt;-</span> <span class="fu"><a href="add_metadata.html">add_metadata</a></span><span class="op">(</span><span class="va">metadata</span>, <span class="va">example_eems</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_sample_info</span><span class="op">(</span><span class="va">eemlist</span>, <span class="st">"analysis_date"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2022-11-14 PST" "2022-11-14 PST" "2022-11-14 PST" "2022-11-14 PST"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "2022-11-14 PST" "2022-11-14 PST" "2022-08-05 PDT" "2022-08-05 PDT"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "2022-11-14 PST" "2022-11-14 PST" "2022-11-14 PST" "2022-11-14 PST"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "2022-11-14 PST" "2022-11-14 PST" "2026-12-09 PST" "2026-12-09 PST"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "2022-08-05 PDT" "2022-08-05 PDT"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get DOC for the fifth sample</span></span></span>
 <span class="r-in"><span><span class="fu">get_sample_info</span><span class="op">(</span><span class="va">eemlist</span><span class="op">[[</span><span class="fl">5</span><span class="op">]</span><span class="op">]</span>, <span class="st">"doc_mgL"</span><span class="op">)</span></span></span>
@@ -189,6 +192,49 @@ returned as-is, preserving its class and structure.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [40,]              792.144              792.144              792.144</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [41,]              806.452              806.452              806.452</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [42,]              820.768              820.768              820.768</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       B1S4ExampleSampleDilutionBEM B1S4ExampleSampleDilutionSEM</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]                      247.926                      247.926</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,]                      261.377                      261.377</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,]                      274.861                      274.861</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,]                      288.379                      288.379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,]                      301.930                      301.930</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,]                      315.513                      315.513</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,]                      329.127                      329.127</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,]                      342.773                      342.773</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]                      356.449                      356.449</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]                      370.155                      370.155</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]                      383.891                      383.891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]                      397.656                      397.656</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]                      411.449                      411.449</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]                      425.269                      425.269</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]                      439.117                      439.117</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]                      452.991                      452.991</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]                      466.891                      466.891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]                      480.816                      480.816</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]                      494.766                      494.766</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]                      508.740                      508.740</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]                      522.737                      522.737</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [22,]                      536.756                      536.756</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23,]                      550.798                      550.798</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [24,]                      564.860                      564.860</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25,]                      578.943                      578.943</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [26,]                      593.046                      593.046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27,]                      607.168                      607.168</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [28,]                      621.308                      621.308</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29,]                      635.466                      635.466</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [30,]                      649.641                      649.641</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31,]                      663.832                      663.832</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [32,]                      678.038                      678.038</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33,]                      692.258                      692.258</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [34,]                      706.493                      706.493</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [35,]                      720.740                      720.740</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [36,]                      735.000                      735.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37,]                      749.271                      749.271</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [38,]                      763.552                      763.552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39,]                      777.843                      777.843</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [40,]                      792.144                      792.144</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41,]                      806.452                      806.452</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [42,]                      820.768                      820.768</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       ManualExampleTeaWaterfallPlotBlank ManualExampleTeaWaterfallPlotSample</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]                            247.926                             247.926</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [2,]                            261.377                             261.377</span>
@@ -268,39 +314,39 @@ returned as-is, preserving its class and structure.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [30,]        278        2.360315e-04         0.1675592769         6.209513e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [31,]        260        4.379509e-04         0.1628521827         7.422239e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [32,]        242        7.697076e-04         0.1639415528         9.350592e-02</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       ManualExampleTeaAbsSpectraGraphs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]                     0.0002680016</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,]                     0.0003347789</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,]                     0.0003122303</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,]                     0.0002817973</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,]                     0.0004467719</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,]                     0.0006674719</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,]                     0.0008737636</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,]                     0.0011253695</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]                     0.0012638744</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]                     0.0014452115</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]                     0.0018721454</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]                     0.0022920237</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]                     0.0028266211</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]                     0.0034853210</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]                     0.0043115060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]                     0.0053373430</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]                     0.0067983761</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]                     0.0084813808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]                     0.0101462575</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]                     0.0119006147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]                     0.0139972791</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [22,]                     0.0168328685</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23,]                     0.0222512515</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [24,]                     0.0369873264</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25,]                     0.0619878388</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [26,]                     0.0854833096</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27,]                     0.1012089510</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [28,]                     0.1231072027</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29,]                     0.1784013559</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [30,]                     0.3196290397</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [31,]                     0.3045211712</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [32,]                     0.2937214087</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       B1S4ExampleSampleDilutionABS ManualExampleTeaAbsSpectraGraphs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]                 0.0003266809                     0.0002680016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,]                 0.0001958294                     0.0003347789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,]                 0.0002695882                     0.0003122303</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,]                 0.0006509446                     0.0002817973</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,]                 0.0005400077                     0.0004467719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,]                 0.0005433956                     0.0006674719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,]                 0.0006627057                     0.0008737636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,]                 0.0006819743                     0.0011253695</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]                 0.0008141697                     0.0012638744</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]                 0.0009424017                     0.0014452115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]                 0.0012099791                     0.0018721454</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]                 0.0014808930                     0.0022920237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]                 0.0019949190                     0.0028266211</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]                 0.0024845539                     0.0034853210</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]                 0.0031862553                     0.0043115060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]                 0.0039150044                     0.0053373430</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]                 0.0051641434                     0.0067983761</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]                 0.0067943858                     0.0084813808</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]                 0.0086289010                     0.0101462575</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]                 0.0109534766                     0.0119006147</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]                 0.0145172672                     0.0139972791</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [22,]                 0.0195674337                     0.0168328685</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23,]                 0.0276697694                     0.0222512515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [24,]                 0.0400571148                     0.0369873264</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25,]                 0.0577964684                     0.0619878388</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [26,]                 0.0834958218                     0.0854833096</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27,]                 0.1152990449                     0.1012089510</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [28,]                 0.1566580193                     0.1231072027</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29,]                 0.2149145854                     0.1784013559</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [30,]                 0.2815808542                     0.3196290397</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31,]                 0.3491063861                     0.3045211712</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [32,]                 0.4292447127                     0.2937214087</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

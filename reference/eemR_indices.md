@@ -89,21 +89,21 @@ indices <- eemR_indices(
 
 # View fluorescence indices
 head(indices$eem_index)
-#>          sample_id    sample_name index             value
-#> 1     ExampleBlank Sample Blank 1     b            DATA01
-#> 2    ExampleTeaStd  PreTea 1% SRM     b            DATA01
-#> 3    ExampleSample Example Sample     b            DATA01
-#> 4 ManualExampleTea     1% SRM tea     b            DATA01
-#> 5     ExampleBlank Sample Blank 1     t             MDL01
-#> 6    ExampleTeaStd  PreTea 1% SRM     t 0.589498543201252
+#>               sample_id            sample_name index  value
+#> 1          ExampleBlank         Sample Blank 1     b DATA01
+#> 2         ExampleTeaStd          PreTea 1% SRM     b DATA01
+#> 3         ExampleSample         Example Sample     b DATA01
+#> 4 ExampleSampleDilution Example Diluted Sample     b DATA01
+#> 5      ManualExampleTea             1% SRM tea     b DATA01
+#> 6          ExampleBlank         Sample Blank 1     t  MDL01
 
 # View absorbance indices
 head(indices$abs_index)
-#>          sample_id    sample_name index            value
-#> 1     ExampleBlank Sample Blank 1  a254            MDL01
-#> 2    ExampleTeaStd  PreTea 1% SRM  a254 37.5817130707345
-#> 3    ExampleSample Example Sample  a254 18.5704030241273
-#> 4 ManualExampleTea     1% SRM tea  a254 69.2896785319941
-#> 5     ExampleBlank Sample Blank 1  a300            MDL01
-#> 6    ExampleTeaStd  PreTea 1% SRM  a300 20.2099169663529
+#>               sample_id            sample_name index            value
+#> 1          ExampleBlank         Sample Blank 1  a254            MDL01
+#> 2         ExampleTeaStd          PreTea 1% SRM  a254 37.5817130707345
+#> 3         ExampleSample         Example Sample  a254 18.5704030241273
+#> 4 ExampleSampleDilution Example Diluted Sample  a254 173.071119827368
+#> 5      ManualExampleTea             1% SRM tea  a254 69.2896785319941
+#> 6          ExampleBlank         Sample Blank 1  a300            MDL01
 ```

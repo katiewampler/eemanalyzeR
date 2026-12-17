@@ -119,8 +119,6 @@ Functions to plot and export data.
   [`plot(`*`<abs>`*`)`](https://katiewampler.github.io/eemanalyzeR/reference/plot.md)
   [`plot(`*`<abslist>`*`)`](https://katiewampler.github.io/eemanalyzeR/reference/plot.md)
   : Default plot methods for optical data with ggplot2
-- [`print_readme()`](https://katiewampler.github.io/eemanalyzeR/reference/print_readme.md)
-  : Print \`readme\`
 
 ## QA/QC
 
