@@ -42,15 +42,16 @@ to other environments or sample types ([Gabor et al.
 ## Absorbance Indices
 
 ```{r echo=FALSE, include=TRUE}
-abs_index <- data.frame('Index Name'=c("SUVA 254", "SUVA 280", "SVA 412",
+abs_index <- data.frame('Index Name'=c("UV 254", "SUVA 254", "SUVA 280", "SVA 412",
                                "Spectral Slope (275-295)",
                                "Spectral Slope (350-400)",
                                "Spectral Slope Ratio", 
                                "E~2~/E~3~", "E~4~/E~6~"
                                ), 
-                        'Index Abbreviation' =c("SUVA254", "SUVA280", "SVA412", "S275_295",
+                        'Index Abbreviation' =c("UV254", "SUVA254", "SUVA280",                                         "SVA412", "S275_295",
                                     "S350_400", "SR", "E2_E3", "E4_E6"),
-                        'Interpretation'=c("proxy for aromaticity", 
+                        'Interpretation'=c("proxy for DOC concentrations",
+                                    "proxy for aromaticity", 
                                     "proxy for aromaticity",
                                     "proxy for aromaticity",
                                     "related to molecular weight and aromaticity",
@@ -62,6 +63,21 @@ abs_index <- data.frame('Index Name'=c("SUVA 254", "SUVA 280", "SVA 412",
 colnames(abs_index) <- c("Index Name", "Index Abbreviation", "Interpretation")
 knitr::kable(abs_index)
 ```
+
+### UV 254 (UV254)
+
+**Calculation:** The absorbance at 254 nm (uncorrected for DOC
+concentrations).
+
+**Interpretation:** UV254 can be used as a proxy for dissolved organic
+carbon concentrations ([Edzwald et al.
+1985](https://doi.org/10.1002/j.1551-8833.1985.tb05521.x)), particularly
+in drinking water treatment applications. It can also be used to
+estimate DOC removal during water treatment ([Lancine et al.
+2011](https://doi.org/10.1111/j.1747-6593.2011.00253.x)).
+
+**Source(s):** [Edzwald et al.
+1985](https://doi.org/10.1002/j.1551-8833.1985.tb05521.x)
 
 <br>
 
@@ -497,6 +513,11 @@ Ubiquitous Presence of Oxidized and Reduced Quinones in Dissolved
 Organic Matter. Environmental Science & Technology, 39(21), 8142-8149.
 <https://doi.org/10.1021/es0506962>
 
+Edzwald, J. K., Becker, W. C., & Wattier, K. L. (1985). Surrogate
+Parameters for Monitoring Organic Matter and THM Precursors. Journal
+AWWA, *77*(4), 122–132.
+<https://doi.org/10.1002/j.1551-8833.1985.tb05521.x>
+
 Gabor, R. S., Baker, A., McKnight, D. M., & Miller, M. P. (2014).
 Fluorescence Indices and Their Interpretation. In Aquatic Organic Matter
 Fluorescence (pp. 303-338). Cambridge University Press.
@@ -518,6 +539,12 @@ Huguet, A., Vacher, L., Relexans, S., Saubusse, S., Froidefond, J. M., &
 Parlanti, E. (2009). Properties of fluorescent dissolved organic matter
 in the Gironde Estuary. Organic Geochemistry, 40(6), 706-719.
 <https://doi.org/10.1016/j.orggeochem.2009.03.002>
+
+Lanciné, G. D., Bamory, K., Raymond, L., Issiaka, S., & Jean, B. (2011).
+Evaluating fluorescence and ultraviolet photometry to assess dissolved
+organic matter removal during coagulation–flocculation. Water and
+Environment Journal, *25*(4), 540–546.
+<https://doi.org/10.1111/j.1747-6593.2011.00253.x>
 
 McKnight, D. M., Boyer, E. W., Westerhoff, P. K., Doran, P. T., Kulbe,
 T., & Andersen, D. T. (2001). Spectrofluorometric characterization of

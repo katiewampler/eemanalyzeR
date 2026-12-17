@@ -71,7 +71,7 @@ export_data <- function(eemlist, abslist, filename, output_dir,
   }
 
 
-  # if no output_dir is specified get the temp directory
+  # create path if needed
   if (!dir.exists(file.path(output_dir))) {
     dir.create(file.path(output_dir))
   }

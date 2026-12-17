@@ -11,14 +11,14 @@ test_that("tea checks work", {
     check <- check[order(check$flag),]
 
     expect_s3_class(check, "data.frame")
-    expect_equal(check$flag, c(rep("STD01", 9), rep(NA, 20)))
+    expect_equal(check$flag, c(rep("STD01", 11), rep(NA, 20)))
 
   #check when it's partially out
     abs <- example_processed_abs
     abs[[2]]$data[30:32,2] <- rep(0.09,  3)
     check <- check_std(example_processed_eems, abs, qaqc_dir = system.file("extdata", package = "eemanalyzeR"))
     check <- check[order(check$flag),]
-    expect_equal(check$flag, c(rep("STD01", 9), rep(NA, 21)))
+    expect_equal(check$flag, c(rep("STD01", 11), rep(NA, 21)))
 
   #check that vals are returned
     check <- check_std(example_processed_eems, abs, qaqc_dir = system.file("extdata", package = "eemanalyzeR"), vals=TRUE)
@@ -38,11 +38,11 @@ test_that("tea checks work", {
 
     check <- check_std(eems, abs, qaqc_dir = system.file("extdata", package = "eemanalyzeR"))
 
-    expect_equal(dim(check), c(30, 4))
+    expect_equal(dim(check), c(32, 4))
     expect_equal(unique(check$sample_id), c("ExampleTeaStd", "example_tea2"))
 
   #check the readme
-    expect_true(grepl("0% (n=8) of the absorbance indices", get_readme()$check_std, fixed=TRUE))
+    expect_true(grepl("0% (n=10) of the absorbance indices", get_readme()$check_std, fixed=TRUE))
 
 })
 
@@ -66,7 +66,7 @@ test_that("check works when there are multiple methods", {
 
     one_set <- check_std(example_processed_eems, abs, qaqc_dir = dummy_dir)
 
-    expect_equal(sum(one_set$flag == "STD01", na.rm = TRUE),9)
+    expect_equal(sum(one_set$flag == "STD01", na.rm = TRUE),11)
 
   #multiple sets in dir -> return after asking in interactive, otherwise use default with warning
     dir.create(file.path(dummy_dir,"method1"), showWarnings = FALSE, recursive = TRUE)

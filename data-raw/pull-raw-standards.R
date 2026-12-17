@@ -1,4 +1,6 @@
-path <- "C:/Users/wampleka/Box/FEWS_Box/Lab-work/Aqualog/instrument-exports/"
+#pak::pkg_install("r-box/boxrdrive") #install boxrdrive from github the first time
+library(boxrdrive)
+path <- file.path(box_drive(), "FEWS_Box/Lab-work/Aqualog/instrument-exports/")
 
 #search for blank files
 #if this takes a while, open the folder and go to properties,

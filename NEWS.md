@@ -10,14 +10,17 @@
   (#34, #33, #32)
 
 - Removed the default output filepath for `run_eems` and `export_eems`
-  to satisify CRAN requirements (#35)
+  to satisfy CRAN requirements (#35)
 
 - Upon package install/loading, the configuration file will no longer be
-  created by default to satisify CRAN requirements (#35)
+  created by default to satisfy CRAN requirements (#35)
 
   - In order to create a custom configuration file you must now use the
     `reset_user_config` function to create this file in
     `AppData/Local/eemanalyzeR/eemanalyzeR`.
+
+- Added UV 254 to the default indices calculated from the eemanalyzeR
+  method (#36).
 
 # eemanalyzeR 1.4.2
 

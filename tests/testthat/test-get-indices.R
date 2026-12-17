@@ -142,7 +142,7 @@
     #check for flag on tea standard
       abslist[[2]]$data[,2] <- rep(1,  abslist[[1]]$n)
       indices <- get_indices(eemlist, abslist, qaqc_dir=qaqc_dir, return="long")
-      expect_equal(sum(grepl("STD01", indices$abs_index$QAQC_flag)), 3)
+      expect_equal(sum(grepl("STD01", indices$abs_index$QAQC_flag)), 5)
 
     #check for flagged values outside the normal range
       expect_equal(sum(grepl("VAL01", indices$abs_index$QAQC_flag)), 2)

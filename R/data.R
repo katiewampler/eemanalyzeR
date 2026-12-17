@@ -208,8 +208,6 @@
 #'     [rappdirs::user_data_dir()] created when QAQC files are generated.
 #' - **qaqc_method**:
 #' - **filename**: Used by [export_data()]. A character string, used to write output file names.
-#' - **output_dir**: Used by [export_data()]. Path to save the data. Defaults to NA, which saves to a temporary directory
-#'   if not specified.
 #' - **spectra_to_csv**: Used by [export_data()]. Logical. If `TRUE`, processed EEM and absorbance data and metadata are
 #'   written to `output_dir` as `.csv` files.
 #' - **sum_plot**: Used by [export_data()]. Logical. If `TRUE`, individual plots are exported as a single large figure

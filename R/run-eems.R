@@ -76,15 +76,14 @@ run_eems <- function(
     )
 
 {
-
   # Apply the varargs to function environment only in the
   # function scope so these aren't stored elsewhere.
   varargs <- rlang::list2(...)
   # Pick out the varargs that match the config names
   parameters_to_modify <- varargs[which(names(varargs) %in% names(.pkgenv$config))]
   # Modify the output_dir and filename if it exists in the function call
-  if(!missing("output_dir")) parameters_to_modify$output_dir <- output_dir
   if(!missing("filename"))   parameters_to_modify$filename   <- filename
+  if(missing("output_dir")) stop('argument "output_dir" is missing, with no default')
 
   # Clone the package environment - Everything below should use  .fnenv
   .fnenv <- rlang::env_clone(.pkgenv, parent = rlang::caller_env())
@@ -244,7 +243,7 @@ run_eems <- function(
   save_raw_file_status <- export_data(processed_eems,
     processed_abs,
     filename = get_filename(.fnenv),
-    output_dir = get_output_dir(.fnenv),
+    output_dir = output_dir,
     meta = metadata,
     indices = indices,
     eem_plot = processed_eems_plots,

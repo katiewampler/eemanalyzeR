@@ -88,6 +88,12 @@ reset_user_config <- function(user_config_file = .user_config_path()) {
   if (file.exists(user_config_file)) {
     file.rename(user_config_file, paste0(user_config_file, ".backup"))
   }
+
+  #create directory if needed
+  if (!dir.exists(dirname(user_config_file))) {
+    dir.create(dirname(user_config_file), recursive = TRUE)
+  }
+
   file.copy(file.path(system.file("extdata", package = "eemanalyzeR"), "eemanalyzeR-config.yaml"),
           user_config_file)
   # Copy the installed package version into the config

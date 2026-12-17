@@ -190,6 +190,7 @@ eemanalyzeR_indices <- function(eemlist, abslist, cuvle = 1, qaqc_dir = NA) {
   # absorbance indices
   # specify wavelengths for flagging missing data
   abs_wl <- list(
+    UV254 = 254,
     SUVA254 = 254,
     SUVA280 = 280,
     SVA412 = 412,
@@ -201,7 +202,24 @@ eemanalyzeR_indices <- function(eemlist, abslist, cuvle = 1, qaqc_dir = NA) {
   )
 
   # get values at specific wavelengths
-  suva <- lapply(names(abs_wl[1:3]), function(index_name) {
+  uv <-  suva <- lapply(names(abs_wl[1]), function(index_name) {
+    index <- abs_wl[[index_name]]
+
+    # get values
+    vals <- get_absorbance(abslist, wl = index, suva = FALSE)
+
+    # get flags
+    missflags <- flag_missing(abslist, wl = index)
+    mdlflags <- check_abs_mdl(abslist, mdl = abs_mdl, wl = index)
+    flags <- .combine_flags(missflags, mdlflags)
+
+    # add sample names and make into data.frame (get index name)
+    res <- format_index(abslist, index_name, vals, flags)
+
+    # return res
+    return(res)
+  }) %>% dplyr::bind_rows()
+  suva <- lapply(names(abs_wl[2:4]), function(index_name) {
     index <- abs_wl[[index_name]]
 
     # get values
@@ -269,7 +287,7 @@ eemanalyzeR_indices <- function(eemlist, abslist, cuvle = 1, qaqc_dir = NA) {
   E4_E6 <- format_index(abslist, index, vals, flags)
 
 
-  abs_index <- do.call(rbind, list(suva, S275_295, S350_400, SR, E2_E3, E4_E6))
+  abs_index <- do.call(rbind, list(uv, suva, S275_295, S350_400, SR, E2_E3, E4_E6))
 
 
   # return indices

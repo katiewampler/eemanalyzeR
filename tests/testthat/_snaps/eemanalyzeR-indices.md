@@ -7,7 +7,7 @@
       1            ExampleBlank         Sample Blank 1         pB         MDL01
       2           ExampleTeaStd          PreTea 1% SRM         pB        0.5991
       3           ExampleSample         Example Sample         pB        0.0802
-      4   ExampleSampleDilution Example Diluted Sample         pB        0.9884
+      4   ExampleSampleDilution Example Diluted Sample         pB         1.017
       5        ManualExampleTea             1% SRM tea         pB        1.3378
       6            ExampleBlank         Sample Blank 1         pT         MDL01
       7           ExampleTeaStd          PreTea 1% SRM         pT        0.6624

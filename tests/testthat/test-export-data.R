@@ -54,7 +54,7 @@ test_that("data export works", {
 
     abs_index <- read.csv(file.path(dir, files[1]))
     expect_true(all(!is.na(abs_index)))
-    expect_equal(dim(abs_index), c(5, 10))
+    expect_equal(dim(abs_index), c(5, 11))
 
     eem_index <- read.csv(file.path(dir, files[2]))
     expect_true(all(!is.na(eem_index)))
@@ -81,7 +81,7 @@ test_that("data export works", {
     abs_data <- read.csv(file.path(dir, paste0("absorbance_processed_", prjname, ".csv")))
     eem_data <- read.csv(file.path(dir, "B1S2ExampleTeaStdSEM_processed.csv"))
 
-    expect_equal(dim(abs_data), c(34,6))
+    expect_equal(dim(abs_data), c(32,6))
     expect_equal(dim(eem_data), c(26,12))
 
     expect_equal(colnames(abs_data), c("wavelength", get_sample_info(abslist, "sample")))

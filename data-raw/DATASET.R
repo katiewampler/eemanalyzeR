@@ -10,6 +10,8 @@ downscale_eems <- function(file, factor=6){
 
     line1 <- unlist(stringr::str_extract_all(data[1], "-?\\d+(?:\\.\\d*)?(?:[eE][+\\-]?\\d+)?")) #removes tabs and wavelength
     line1 <- line1[seq(1, length(line1), 6)]
+    #new dilution example is to 200 so clip to match
+    line1 <- line1[1:32]
     line1 <- paste(c("Wavelength", line1), collapse="\t")
 
     #repeat for all the other wavelengths
@@ -19,6 +21,10 @@ downscale_eems <- function(file, factor=6){
     for(x in 1:length(results)){
       line <- unlist(stringr::str_extract_all(results[x], "-?\\d+(?:\\.\\d*)?(?:[eE][+\\-]?\\d+)?")) #removes tabs and wavelength
       line <- line[c(1,seq(2, length(line), 6))]
+
+      #new dilution example is to 200 so clip to match
+      line <- line[1:33] #extra spot for wavelength
+
       line <- paste(line, collapse="\t")
       if(x == 1){
         line2 <- line
@@ -26,6 +32,7 @@ downscale_eems <- function(file, factor=6){
     }
 
     data <- c(line1, line2)
+
     readr::write_lines(data, file.path("data-raw",basename(file)))
   }
 
@@ -40,7 +47,11 @@ downscale_eems <- function(file, factor=6){
       data <- c(data[1:3],data[seq(4, end_abs, 6)])
     }else{
       data <- data[seq(1, length(data), 6)]
+      #new dilution example is to 200 so clip to match
+      data <- data[1:32]
     }
+
+
     readr::write_lines(data, file.path("data-raw",basename(file)))
 
   }}
@@ -170,7 +181,7 @@ for(x in files){
            qaqc_dir = system.file("extdata", package = "eemanalyzeR"),
            output_dir = "vignettes/eemanalyzeR-example")
 
-# find problem blanks for black documentation  -------
+# find problem blanks for blank documentation  -------
   # pull all the blank plots from PNNL-DOM to get some examples of what to look for
 
   #get only blank for tea since others should be dups

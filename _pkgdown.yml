@@ -52,7 +52,6 @@ reference:
   - plot.eemlist
   - plot.abs
   - plot.abslist
-  - print_readme
 - title: QA/QC
   desc: |
     Functions to aid in QA/QC checks.

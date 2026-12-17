@@ -49,7 +49,7 @@ meta_check <- function(meta){
   #make sure there aren't any duplicated samples
   unique_ID <- paste(meta$sample_id, meta$replicate_no, meta$integration_time_s, sep="_")
   if(any(duplicated(unique_ID))){
-    stop("duplicate samples found with the same sample_id, replicate_no, and integration time:\n", paste(unique(unique_ID[duplicated(unique_ID)]), sep="\n"), "\nif they are indeed duplicates, please use 'replicate_no' to note this by using 1,2,3...")
+    stop("duplicate samples found with the same sample_id, replicate_no, and integration time:\n", paste(unique(unique_ID[duplicated(unique_ID)]), collapse="\n"), "\nif they are indeed duplicates, please use 'replicate_no' to note this by using 1,2,3...")
   }
 
   #ensure RSU_area_1s isn't missing data

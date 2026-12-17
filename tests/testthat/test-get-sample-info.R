@@ -27,7 +27,7 @@ test_that("correct info is grabbed", {
 
   #test getting a matrix for absorbance
   expect_true(is.matrix(get_sample_info(example_abs, "data")))
-  expect_equal(dim(get_sample_info(example_abs, "data")), c(34,6))
+  expect_equal(dim(get_sample_info(example_abs, "data")), c(32,6))
 
 
   #test getting a matrix
@@ -51,7 +51,7 @@ test_that("abs matrix is returned if wavelengths don't match", {
 
     abs_data <- get_sample_info(abslist, "data")
     expect_true(is.matrix(abs_data))
-    expect_equal(sum(is.na(abs_data)),11)
+    expect_equal(sum(is.na(abs_data)),3)
 
   #different
     abslist <- example_abs
@@ -59,5 +59,5 @@ test_that("abs matrix is returned if wavelengths don't match", {
     abs_data <- get_sample_info(abslist, "data")
     expect_true(is.matrix(abs_data))
 
-    expect_equal(dim(abs_data), c(66,6))
+    expect_equal(dim(abs_data), c(64,6))
   })

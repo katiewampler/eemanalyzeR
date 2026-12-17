@@ -60,8 +60,6 @@ and \code{\link[=create_std]{create_std()}}. Default is a platform- and user-dep
 \code{\link[rappdirs:user_data_dir]{rappdirs::user_data_dir()}} created when QAQC files are generated.
 \item \strong{qaqc_method}:
 \item \strong{filename}: Used by \code{\link[=export_data]{export_data()}}. A character string, used to write output file names.
-\item \strong{output_dir}: Used by \code{\link[=export_data]{export_data()}}. Path to save the data. Defaults to NA, which saves to a temporary directory
-if not specified.
 \item \strong{spectra_to_csv}: Used by \code{\link[=export_data]{export_data()}}. Logical. If \code{TRUE}, processed EEM and absorbance data and metadata are
 written to \code{output_dir} as \code{.csv} files.
 \item \strong{sum_plot}: Used by \code{\link[=export_data]{export_data()}}. Logical. If \code{TRUE}, individual plots are exported as a single large figure
