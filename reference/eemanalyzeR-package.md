@@ -11,7 +11,7 @@ coding required to process the data.
 
 Useful links:
 
-- <https://katiewampler.github.io/eemanalyzeR>
+- <https://katiewampler.github.io/eemanalyzeR/>
 
 - <https://CRAN.R-project.org/package=eemanalyzeR>
 

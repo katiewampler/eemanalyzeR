@@ -98,17 +98,12 @@ specified. The list contains:
 ## Examples
 
 ``` r
-eem_plots <- plot(example_processed_eems)
-abs_plot <- plot(example_processed_abs)
-
 data <- export_data(
   eemlist = example_processed_eems,
   abslist = example_processed_abs,
   filename = "eemanalyzeR_example",
   output_dir = withr::local_tempdir(),
-  eem_plot = eem_plots,
-  abs_plot = abs_plot,
   meta = metadata
 )
-#> Data successfully exported to: /tmp/RtmpaIitmg/file1d2f4b81846a
+#> Data successfully exported to: /tmp/RtmpZYMqxO/file1c0a1a591ab0
 ```

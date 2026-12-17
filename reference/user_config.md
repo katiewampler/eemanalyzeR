@@ -105,8 +105,8 @@ repair_user_config(user_config_file = .user_config_path())
 ``` r
 temp_config_path <- file.path(tempdir(), "user-config.yaml")
 reset_user_config(temp_config_path)
-#> Created user configuration file: /tmp/RtmpaIitmg/user-config.yaml
+#> Created user configuration file: /tmp/RtmpZYMqxO/user-config.yaml
 load_user_config(temp_config_path)
-#> Valid user configuration read from /tmp/RtmpaIitmg/user-config.yaml
+#> Valid user configuration read from /tmp/RtmpZYMqxO/user-config.yaml
 unlink(temp_config_path)
 ```
