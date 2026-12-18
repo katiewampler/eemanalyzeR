@@ -140,5 +140,5 @@ run_eems(input_dir = system.file("extdata", package = "eemanalyzeR"),
 #> Warning: Fluorescence long-term standards is missing and will not be used for checks
 #> Warning: Absorbance long-term standards is missing and will not be used for checks
 #> Calculated absorbance and fluorescence indices.
-#> Data successfully exported to: /tmp/RtmpZYMqxO/file1c0a26f70cf0
+#> Data successfully exported to: /tmp/RtmpdrYPAA/file187015567754
 ```

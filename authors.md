@@ -20,7 +20,7 @@ Source:
 
 Wampler Katie A., Cole Ryan P., Myers-Pigg Allison, Bladon Kevin D.,
 (2026). eemanalyzeR: Semi-Automated Processing of Excitation Emission
-Matrices. R package version 1.4.3,
+Matrices. R package version 1.4.4,
 https://katiewampler.github.io/eemanalyzeR/, doi:
 10.11578/dc.20260915.4.
 
@@ -28,7 +28,7 @@ https://katiewampler.github.io/eemanalyzeR/, doi:
       title = {{eemanalyzeR}: Semi-Automated Processing of Excitation Emission Matrices},
       author = {Katie A. Wampler and Ryan P. Cole and Allison Myers-Pigg and Kevin D. Bladon},
       year = {2026},
-      note = {R package version 1.4.3},
+      note = {R package version 1.4.4},
       url = {https://katiewampler.github.io/eemanalyzeR/},
       doi = {10.11578/dc.20260915.4},
     }

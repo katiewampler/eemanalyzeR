@@ -13,7 +13,7 @@ processing parameters that are maintained across R sessions."><meta property="og
 
     <a class="navbar-brand me-2" href="../index.html">eemanalyzeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,9 +125,9 @@ in the eemanalyzeR user config are valid options that match the template include
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">temp_config_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"user-config.yaml"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">reset_user_config</span><span class="op">(</span><span class="va">temp_config_path</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Created user configuration file: /tmp/RtmpZYMqxO/user-config.yaml</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Created user configuration file: /tmp/RtmpdrYPAA/user-config.yaml</span>
 <span class="r-in"><span><span class="fu">load_user_config</span><span class="op">(</span><span class="va">temp_config_path</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Valid user configuration read from /tmp/RtmpZYMqxO/user-config.yaml</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Valid user configuration read from /tmp/RtmpdrYPAA/user-config.yaml</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">temp_config_path</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
