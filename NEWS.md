@@ -1,5 +1,13 @@
 # eemanalyzeR
 
+# eemanalyzeR 1.4.4
+
+(2026-12-18)
+
+- Improved code formatting and error messages while checking metadata. 
+  We now explicitly check that integration times are in the metadata and
+  that they are numeric.
+
 # eemanalyzeR 1.4.3
 
 (2026-12-17)
